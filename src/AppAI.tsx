@@ -5,8 +5,6 @@ import EurekaLogo from './components/EurekaLogo'
 import AIParticles from './AIParticles'
 import PaperParticles from './PaperParticles'
 import MicroscopeDevices from './MicroscopeDevices'
-import conceptVideo from './assets/microscope-concept.mp4'
-import conceptPoster from './assets/microscope-concept.webp'
 import './ai.css'
 import './home.css'
 
@@ -251,6 +249,7 @@ export default function AppAI() {
     <main id="ai-main">
       <section className="ai-section h-hero">
         <div className="h-hero-copy">
+          <a href="#pilot" className="h-hero-badge"><span aria-hidden="true" />Pilot units ship from summer 2027<b>Apply</b></a>
           <h1>See what’s in your sample, right where you take it.</h1>
           <p className="h-lede">Faster detection, identification and counting, powered by AI.</p>
           <div className="h-actions">
@@ -258,10 +257,16 @@ export default function AppAI() {
             <a href={CALL_URL} target="_blank" rel="noreferrer" className="h-link">Book a 30-minute call <External /></a>
           </div>
         </div>
-        <figure className="h-hero-visual">
-          <video ref={heroVideo} src={conceptVideo} poster={conceptPoster} muted loop playsInline autoPlay={motionEnabled} preload="metadata" aria-label="Rendering of the Ureka microscope with a sample plate lowering onto its stage" />
-          <figcaption>Pilot design, rendered</figcaption>
-        </figure>
+        <div className="h-hero-stage">
+          <figure className="h-hero-device">
+            <img src="/images/product/ureka-softmatte-cutout.webp" srcSet="/images/product/ureka-softmatte-cutout-640.webp 640w, /images/product/ureka-softmatte-cutout.webp 1100w" sizes="(max-width: 700px) 70vw, 460px" width="1100" height="1222" fetchPriority="high" alt="The Ureka portable microscope in matte black, with the overview camera in the arm above the sample stage" />
+            <figcaption>Pilot design, rendered</figcaption>
+          </figure>
+          <figure className="h-hero-phone">
+            <video ref={heroVideo} src="/video/phone video.mp4" poster="/video/posters/phone-live-view.jpg" muted loop playsInline autoPlay={motionEnabled} preload="metadata" aria-label="The Ureka phone app showing a live view of a Vorticella colony in a water sample" />
+            <figcaption>Live view in the Ureka app, recorded on the prototype</figcaption>
+          </figure>
+        </div>
         <p className="h-hero-trust">Developed with researchers at <span>Eawag (Swiss Federal Institute of Aquatic Science and Technology)</span>, <span>Zurich University of Applied Sciences (ZHAW)</span>, <span>the University of Zurich</span>, <span>the University of Basel</span>, <span>the Austrian Academy of Sciences</span> and <span>the Canton of Bern</span>.</p>
       </section>
 
