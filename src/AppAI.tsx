@@ -252,7 +252,7 @@ export default function AppAI() {
       <section className="ai-section h-hero">
         <div className="h-hero-copy">
           <h1>See what’s in your sample, right where you take it.</h1>
-          <p className="h-lede">Ureka is a portable AI microscope for aquatic ecology. Identify and count plankton at the sampling site, faster than by eye, and check every result against its image.</p>
+          <p className="h-lede">Faster detection, identification and counting, powered by AI.</p>
           <div className="h-actions">
             <a href="#pilot" className="ai-button ai-button-primary">Apply for the 2027 pilot</a>
             <a href={CALL_URL} target="_blank" rel="noreferrer" className="h-link">Book a 30-minute call <External /></a>
@@ -262,7 +262,7 @@ export default function AppAI() {
           <video ref={heroVideo} src={conceptVideo} poster={conceptPoster} muted loop playsInline autoPlay={motionEnabled} preload="metadata" aria-label="Rendering of the Ureka microscope with a sample plate lowering onto its stage" />
           <figcaption>Pilot design, rendered</figcaption>
         </figure>
-        <p className="h-hero-trust">Developed with researchers at <span>Eawag</span>, <span>ZHAW</span>, <span>the University of Zurich</span>, <span>the University of Basel</span>, <span>the Gregor Mendel Institute in Vienna</span> and <span>the Canton of Bern</span>.</p>
+        <p className="h-hero-trust">Developed with researchers at <span>Eawag (Swiss Federal Institute of Aquatic Science and Technology)</span>, <span>Zurich University of Applied Sciences (ZHAW)</span>, <span>the University of Zurich</span>, <span>the University of Basel</span>, <span>the Austrian Academy of Sciences</span> and <span>the Canton of Bern</span>.</p>
       </section>
 
       <section id="use-cases" className="ai-section h-cases" aria-label="Use cases">
