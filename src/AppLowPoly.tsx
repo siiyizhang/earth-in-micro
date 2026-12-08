@@ -184,7 +184,7 @@ function PowerfulScreen({ fonts, colors }: { fonts: typeof FONTS; colors: typeof
     { src: "/images/product/20.jpg",     price: "~$20",    name: "Toy 1",        highlight: false },
     { src: "/images/product/80.png",     price: "~$80",    name: "Toy 2",      highlight: false },
     { src: "/images/product/150.jpg",    price: "~$150",   name: "Toy 3",  highlight: false },
-    { src: "/images/product/eureka.png", price: "$259",    name: "Eureka",     highlight: true  },
+    { src: "/images/product/eureka.png", price: "$259",    name: "Ureka",     highlight: true  },
     { src: "/images/product/5000.png",   price: "~$5,000", name: "Lab grade",  highlight: false },
   ];
 
@@ -241,7 +241,7 @@ function PowerfulScreen({ fonts, colors }: { fonts: typeof FONTS; colors: typeof
           <div style={{ flex: "0 0 auto" }}>
             <div style={{ ...TEXT.h3, marginBottom: 8 }}>Lab-grade Image Quality</div>
             <div style={{ ...TEXT.body }}>
-              Most microscopes advertise magnification, but the image still looks blurry. With 1.4 μm resolution, Eureka shows real structure. Not just bigger, but clearer.
+              Most microscopes advertise magnification, but the image still looks blurry. With 1.4 μm resolution, Ureka shows real structure. Not just bigger, but clearer.
             </div>
           </div>
 
@@ -382,7 +382,7 @@ function SimpleScreen({ fonts, colors }: { fonts: typeof FONTS; colors: typeof C
               Children aged 7+ can set it up on their own. No previous experience needed.
             </div>
             <div style={{ ...TEXT.body }}>
-              Eureka connects to any phone, tablet, or computer via WiFi. Cast it to a TV for family viewing.
+              Ureka connects to any phone, tablet, or computer via WiFi. Cast it to a TV for family viewing.
             </div>
           </div>
           <div style={{ flex: "0 0 auto", width: isMobile ? "100%" : undefined, aspectRatio: isMobile ? "16/9" : "2014/1605", maxWidth: isMobile ? "100%" : "45%", borderRadius: cardRadius - 4, overflow: "hidden" }}>
@@ -649,8 +649,8 @@ export default function AppLowPoly({ issStyle }: AppProps = {}) {
   return (
     <>
     <Helmet>
-      <title>Eureka! Microscope | For Science Education</title>
-      <meta name="description" content="Bring microscopy into the classroom with Eureka! — a portable microscope designed for science education. Help students explore biology and earth science hands-on." />
+      <title>Ureka! Microscope | For Science Education</title>
+      <meta name="description" content="Bring microscopy into the classroom with Ureka! — a portable microscope designed for science education. Help students explore biology and earth science hands-on." />
       <link rel="canonical" href="https://eurekamicroscope.com/education" />
     </Helmet>
     <div
@@ -876,7 +876,7 @@ export default function AppLowPoly({ issStyle }: AppProps = {}) {
                   <span style={{ fontStyle: "italic" }}>small discoveries.</span>
                 </h1>
                 <p style={{ ...TEXT.body, color: "rgba(255,255,255,0.85)", margin: "0 0 16px" }}>
-                  Eureka Microscope turns everyday life into a nature &amp; science adventure.
+                  Ureka Microscope turns everyday life into a nature &amp; science adventure.
                 </p>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 20 }}>
                   {["Age 7+", "No prior experience needed"].map(tag => (
@@ -912,7 +912,7 @@ export default function AppLowPoly({ issStyle }: AppProps = {}) {
                   onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "#0dd4d1"; (e.currentTarget as HTMLButtonElement).style.transform = "scale(1.03)"; }}
                   onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = C.teal; (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)"; }}
                 >
-                  Explore Eureka Microscope →
+                  Explore Ureka Microscope →
                 </button>
               </div>
             </div>

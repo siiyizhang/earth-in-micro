@@ -64,7 +64,7 @@ export default function FeedbackWidget({ accountEmail }: { accountEmail?: string
   return <div className="micro-feedback">
     {open && <section className="micro-feedback-panel" role="dialog" aria-label="Send feedback">
       <div className="micro-row micro-between">
-        <strong>Help us improve Eureka</strong>
+        <strong>Help us improve Ureka</strong>
         <button type="button" className="micro-feedback-close" aria-label="Close feedback" onClick={toggle}>✕</button>
       </div>
       {state === "sent" ? <div className="micro-feedback-thanks" role="status">

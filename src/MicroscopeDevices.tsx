@@ -8,7 +8,7 @@ export default function MicroscopeDevices() {
       <div className="ai-device-camera"/>
       <div className="ai-tablet-screen"><img src="/images/step3/Amphileptus_poster.jpg" alt="" loading="lazy" /></div>
     </div>
-    <div className="ai-device-phone" role="img" aria-label="The Eureka phone interface displaying Vorticella microscopy">
+    <div className="ai-device-phone" role="img" aria-label="The Ureka phone interface displaying Vorticella microscopy">
       <img className="ai-phone-sample" src="/images/step3/vorticella_poster.jpg" alt="" loading="lazy" />
       <img src="/video/phone video out.png" alt="" width="976" height="471" loading="lazy"/>
     </div>

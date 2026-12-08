@@ -281,7 +281,7 @@ export function Gallery({
         </>}
       </div>
       <p>
-        {filter === "public" ? "Public discoveries shared by Eureka explorers." : "Discoveries uploaded to your Eureka account. Photos stored only on your phone stay on that device."}
+        {filter === "public" ? "Public discoveries shared by Ureka explorers." : "Discoveries uploaded to your Ureka account. Photos stored only on your phone stay on that device."}
       </p>
       {loading && <p role="status">Loading your collection…</p>}
       {error && (
@@ -295,7 +295,7 @@ export function Gallery({
           <h2>Your next discovery belongs here.</h2>
           <p>
             Add photos or videos from your computer, or upload them from the
-            Eureka App.
+            Ureka App.
           </p>
         </div>
       )}
@@ -696,7 +696,7 @@ export function LifeTree() {
       <span className="micro-eyebrow">FOLLOW THE BRANCHES OF LIFE</span>
       <h1>Life Tree</h1>
       <p>
-        Your shared Eureka collection lights up the families you have
+        Your shared Ureka collection lights up the families you have
         identified.
       </p>
       <nav className="micro-row" aria-label="Taxonomy path">

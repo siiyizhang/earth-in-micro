@@ -10,7 +10,7 @@ export function AuthForm({ onClose }: { onClose: () => void }) {
     [error, setError] = useState("");
   return (
     <Modal title="Welcome, explorer." onClose={onClose} busy={busy}>
-      <p>Use the same email as your Eureka App account.</p>
+      <p>Use the same email as your Ureka App account.</p>
       <form
         onSubmit={async (e) => {
           e.preventDefault();

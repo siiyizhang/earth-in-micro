@@ -132,5 +132,5 @@ export default function PortableMicroscopeParticles({ animate = true }: { animat
     resize()
     return () => { disposed = true; cancelAnimationFrame(frame); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', visibility); reducedMotion.removeEventListener('change', motionChange) }
   }, [animate])
-  return <div className="ai-portable-particle-visual"><canvas ref={ref} role="img" aria-label="A hand holding a portable microscope, its complete body rendered as gently flowing teal particles"/>{failed && <img src={src} alt="A hand holding the portable Eureka microscope"/>}</div>
+  return <div className="ai-portable-particle-visual"><canvas ref={ref} role="img" aria-label="A hand holding a portable microscope, its complete body rendered as gently flowing teal particles"/>{failed && <img src={src} alt="A hand holding the portable Ureka microscope"/>}</div>
 }

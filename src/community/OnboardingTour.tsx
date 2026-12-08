@@ -18,7 +18,7 @@ type Step = {
 
 const STEPS: Step[] = [
   {
-    title: "Welcome to Eureka Micro Explorer",
+    title: "Welcome to Ureka Micro Explorer",
     body: "Upload and identify your microscopic discoveries, contribute to the community, and light up your Life Tree collection.",
   },
   {

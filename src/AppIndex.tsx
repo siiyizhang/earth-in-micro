@@ -22,8 +22,8 @@ export default function AppIndex() {
   return (
     <>
     <Helmet>
-      <title>Eureka! Microscope | Portable Microscope</title>
-      <meta name="description" content="Eureka! is a portable microscope that reveals the microscopic world around you — for science education or everyday curiosity." />
+      <title>Ureka! Microscope | Portable Microscope</title>
+      <meta name="description" content="Ureka! is a portable microscope that reveals the microscopic world around you — for science education or everyday curiosity." />
       <link rel="canonical" href="https://eurekamicroscope.com/index" />
     </Helmet>
     <div style={{

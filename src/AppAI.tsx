@@ -82,7 +82,7 @@ function WorkflowBuilder({ selected, onSelect }: { selected: number; onSelect: (
   const [saved, setSaved] = useState(false)
   const attached = imageLibraries.filter(library => libraries.includes(library.id))
   const modelName = modelOptions.find(option => option.id === model)!.name
-  const shareHref = `mailto:eureka@eurekamicroscope.com?subject=${encodeURIComponent('My microscopy workflow')}&body=${encodeURIComponent(`Hello Eureka team,\n\nHere is the workflow I would like to build:\n\n${intent.trim()}\n\nExample image libraries: ${attached.map(library => library.name).join(', ') || 'None selected'}\nPreferred model: ${modelName}\n\nBest,\n`)}`
+  const shareHref = `mailto:eureka@eurekamicroscope.com?subject=${encodeURIComponent('My microscopy workflow')}&body=${encodeURIComponent(`Hello Ureka team,\n\nHere is the workflow I would like to build:\n\n${intent.trim()}\n\nExample image libraries: ${attached.map(library => library.name).join(', ') || 'None selected'}\nPreferred model: ${modelName}\n\nBest,\n`)}`
 
   function toggleLibrary(id: string) {
     setLibraries(current => current.includes(id) ? current.filter(value => value !== id) : [...current, id])
@@ -125,7 +125,7 @@ export default function AppAI() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [motionEnabled, setMotionEnabled] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const current = templates[selected]
-  const contactHref = `mailto:eureka@eurekamicroscope.com?subject=${encodeURIComponent('My custom microscopy workflow')}&body=${encodeURIComponent(`Hello Eureka team,\n\nI’d like to explore a custom microscopy workflow.\n\nWhat I want the microscope to do:\nMy sample and preparation:\nMy current manual steps:\nThe results I need:\n\nStarting point: ${current.label}\n\nBest,\n`)}`
+  const contactHref = `mailto:eureka@eurekamicroscope.com?subject=${encodeURIComponent('My custom microscopy workflow')}&body=${encodeURIComponent(`Hello Ureka team,\n\nI’d like to explore a custom microscopy workflow.\n\nWhat I want the microscope to do:\nMy sample and preparation:\nMy current manual steps:\nThe results I need:\n\nStarting point: ${current.label}\n\nBest,\n`)}`
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -153,9 +153,9 @@ export default function AppAI() {
 
   return <div className="ai-page" data-motion={motionEnabled ? 'running' : 'paused'}>
     <div className="ai-ambient-layer"><AIParticles variant="ambient" animate={motionEnabled}/></div>
-    <Helmet><title>Eureka AI | Create and automate your own microscopy workflow</title><meta name="description" content="A portable, AI-native microscope for custom workflows in the lab and in the field. Shape acquisition, analysis and outputs into a reusable method. In development."/><meta name="robots" content="noindex, nofollow"/><link rel="canonical" href="https://eurekamicroscope.com/"/><meta property="og:title" content="Eureka AI | Create and automate your own microscopy workflow"/><meta property="og:description" content="Describe it. Teach it. Make it repeatable. Explore a new way to customize microscopy."/><meta property="og:url" content="https://eurekamicroscope.com/"/></Helmet>
+    <Helmet><title>Ureka AI | Create and automate your own microscopy workflow</title><meta name="description" content="A portable, AI-native microscope for custom workflows in the lab and in the field. Shape acquisition, analysis and outputs into a reusable method. In development."/><meta name="robots" content="noindex, nofollow"/><link rel="canonical" href="https://eurekamicroscope.com/"/><meta property="og:title" content="Ureka AI | Create and automate your own microscopy workflow"/><meta property="og:description" content="Describe it. Teach it. Make it repeatable. Explore a new way to customize microscopy."/><meta property="og:url" content="https://eurekamicroscope.com/"/></Helmet>
     <a className="ai-skip-link" href="#ai-main">Skip to content</a>
-    <header className="ai-header"><Link to="/" className="ai-brand" aria-label="Eureka home"><EurekaLogo style={{ height: 27 }}/><span>AI</span></Link><nav className={menuOpen ? 'ai-nav is-open' : 'ai-nav'} id="ai-navigation" aria-label="AI page navigation"><Link to="/leisure" onClick={() => setMenuOpen(false)}>Nature</Link><a href="#how-it-works" onClick={() => setMenuOpen(false)}>The idea</a><a href="#builder" onClick={() => setMenuOpen(false)}>Make it yours</a><a href="#lab-to-field" onClick={() => setMenuOpen(false)}>Lab & field</a></nav><a href="#contact" className="ai-nav-cta" onClick={() => setMenuOpen(false)}>Build with us <Arrow diagonal/></a><button type="button" className="ai-motion-toggle" aria-label={motionEnabled ? 'Pause particle effects' : 'Enable particle effects'} aria-pressed={motionEnabled} onClick={() => setMotionEnabled(!motionEnabled)}><span aria-hidden="true">{motionEnabled ? 'Ⅱ' : '▷'}</span></button><button type="button" className="ai-menu-button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="ai-navigation" onClick={() => setMenuOpen(!menuOpen)}><span/><span/></button></header>
+    <header className="ai-header"><Link to="/" className="ai-brand" aria-label="Ureka home"><EurekaLogo style={{ height: 27 }}/><span>AI</span></Link><nav className={menuOpen ? 'ai-nav is-open' : 'ai-nav'} id="ai-navigation" aria-label="AI page navigation"><Link to="/leisure" onClick={() => setMenuOpen(false)}>Nature</Link><a href="#how-it-works" onClick={() => setMenuOpen(false)}>The idea</a><a href="#builder" onClick={() => setMenuOpen(false)}>Make it yours</a><a href="#lab-to-field" onClick={() => setMenuOpen(false)}>Lab & field</a></nav><a href="#contact" className="ai-nav-cta" onClick={() => setMenuOpen(false)}>Build with us <Arrow diagonal/></a><button type="button" className="ai-motion-toggle" aria-label={motionEnabled ? 'Pause particle effects' : 'Enable particle effects'} aria-pressed={motionEnabled} onClick={() => setMotionEnabled(!motionEnabled)}><span aria-hidden="true">{motionEnabled ? 'Ⅱ' : '▷'}</span></button><button type="button" className="ai-menu-button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="ai-navigation" onClick={() => setMenuOpen(!menuOpen)}><span/><span/></button></header>
     <main id="ai-main">
       <section className="ai-hero ai-section"><div className="ai-hero-copy"><h1><span className="ai-title-line">Create and automate</span>{' '}<span className="ai-title-line"><em>your own</em></span>{' '}<span className="ai-title-line"><em>microscopy workflow</em></span></h1><p className="ai-hero-description">From scanning and focusing to analysis and review. Start your new microscopy experience with our compact, AI-native microscope</p><div className="ai-hero-actions"><a href="#builder" className="ai-button ai-button-primary">Shape your workflow <Arrow/></a><a href="#how-it-works" className="ai-text-link">See how it works <span>↓</span></a></div></div><HeroCanvas selected={heroSelected} onSelect={selectWorkflow} animate={motionEnabled} onCycleComplete={advanceHero}/></section>
 
@@ -163,7 +163,7 @@ export default function AppAI() {
 
       <section id="product-concept" className="ai-section ai-product-concept" aria-label="Microscope product concept">
         <video controls playsInline preload="none" width="1280" height="720"
-          poster={conceptPoster} src={conceptVideo} aria-label="Eureka microscope product concept video" />
+          poster={conceptPoster} src={conceptVideo} aria-label="Ureka microscope product concept video" />
       </section>
 
       <section id="lab-to-field" className="ai-section ai-portability" aria-label="Portable microscopy">
@@ -188,6 +188,6 @@ export default function AppAI() {
 
       <section id="contact" className="ai-section ai-contact"><div className="ai-contact-particles"><AIParticles variant="stream" mode={1} animate={motionEnabled}/></div><div className="ai-contact-content"><h2>What would you<br /><em>teach your microscope?</em></h2><div><p>In the lab or out in the field.<br />Bring your sample. Let’s shape your workflow.</p><a className="ai-button ai-button-primary" href={contactHref}>Build your workflow with us <Arrow diagonal/></a><a className="ai-email" href="mailto:eureka@eurekamicroscope.com">eureka@eurekamicroscope.com</a></div></div></section>
     </main>
-    <footer className="ai-footer"><Link to="/" aria-label="Eureka homepage"><EurekaLogo style={{ height: 24 }}/></Link><span>A new way to work with the microscopic world.</span><Link to="/about">About Eureka <Arrow diagonal/></Link><small>© {new Date().getFullYear()} Eureka Microscope</small></footer>
+    <footer className="ai-footer"><Link to="/" aria-label="Ureka homepage"><EurekaLogo style={{ height: 24 }}/></Link><span>A new way to work with the microscopic world.</span><Link to="/about">About Ureka <Arrow diagonal/></Link><small>© {new Date().getFullYear()} Ureka Microscope</small></footer>
   </div>
 }

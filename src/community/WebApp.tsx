@@ -182,7 +182,7 @@ export default function WebApp() {
             setUpload(null);
             setPlace(null);
             setRevision((n) => n + 1);
-            setNotice("Discovery saved to your Eureka account.");
+            setNotice("Discovery saved to your Ureka account.");
           }}
         />
       )}
@@ -205,11 +205,11 @@ function Settings({
       <span className="micro-eyebrow">MAKE YOURSELF AT HOME</span>
       <h1>Settings</h1>
       <div className="micro-card">
-        <h2>Eureka account</h2>
+        <h2>Ureka account</h2>
         <p>{session?.user.email ?? "You are browsing as a guest."}</p>
         <p>
           The same account connects your places and uploaded discoveries across
-          the Eureka App and this website.
+          the Ureka App and this website.
         </p>
         {session ? (
           <button

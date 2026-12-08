@@ -339,7 +339,7 @@ function QualityScreen() {
     { src: "/images/product/20.webp",     price: "~$20",    name: "Toy 1",     highlight: false },
     { src: "/images/product/80.webp",     price: "~$80",    name: "Toy 2",     highlight: false },
     { src: "/images/product/150.webp",    price: "~$150",   name: "Toy 3",     highlight: false },
-    { src: "/images/product/eureka.webp", price: "$359",    name: "Eureka",    highlight: true  },
+    { src: "/images/product/eureka.webp", price: "$359",    name: "Ureka",    highlight: true  },
     { src: "/images/product/5000.webp",   price: "~$5,000", name: "Lab grade", highlight: false },
   ];
   const PAD = isMobile ? "16px" : "clamp(40px,6vw,80px)";
@@ -388,7 +388,7 @@ function QualityScreen() {
             <div style={{ flex: "0 0 auto" }}>
               <div style={{ ...TEXT.h2, marginBottom: 10 }}>Research-grade Image Quality</div>
               <div style={{ ...TEXT.body, color: "rgba(255,255,255,0.8)" /* brighter than default 0.5 */ }}>
-                Most microscopes advertise magnification, but the image still looks blurry. With 1.4 μm resolution, Eureka shows real structure. Not just bigger, but clearer.
+                Most microscopes advertise magnification, but the image still looks blurry. With 1.4 μm resolution, Ureka shows real structure. Not just bigger, but clearer.
               </div>
             </div>
 
@@ -921,7 +921,7 @@ function StepsSection() {
 
 const FAQ_ITEMS = [
   {
-    q: "Is the Eureka! microscope working now?",
+    q: "Is the Ureka! microscope working now?",
     a: "Yes. We have a functioning optical prototype that produces the microscopy images you see on this site. We are still working on improving the imaging quality and user experience.",
   },
   {
@@ -1024,7 +1024,7 @@ function CTAScreen() {
           </div>
           {submitted ? (
             <div style={{ ...TEXT.bodySmall, color: C.teal, padding: "32px 0" }}>
-              Thanks for voting! Your input helps shape Eureka.
+              Thanks for voting! Your input helps shape Ureka.
             </div>
           ) : (
             <>
@@ -1327,8 +1327,8 @@ export default function AppLeisure({ issStyle }: AppProps = {}) {
   return (
     <>
     <Helmet>
-      <title>Eureka! Microscope | Portable Microscope for Nature Observation</title>
-      <meta name="description" content="Discover the microscopic world around you with Eureka! — a portable microscope designed for curious minds. Explore nature, food, and everyday objects up close." />
+      <title>Ureka! Microscope | Portable Microscope for Nature Observation</title>
+      <meta name="description" content="Discover the microscopic world around you with Ureka! — a portable microscope designed for curious minds. Explore nature, food, and everyday objects up close." />
       <link rel="canonical" href="https://eurekamicroscope.com/leisure" />
     </Helmet>
     <div
@@ -1426,7 +1426,7 @@ export default function AppLeisure({ issStyle }: AppProps = {}) {
               textDecoration: "none", borderBottom: "1px solid rgba(255,255,255,0.45)",
               paddingBottom: 6,
             }}>
-              Explore Eureka AI <span aria-hidden="true">↗</span>
+              Explore Ureka AI <span aria-hidden="true">↗</span>
             </a>
           </div>
 

@@ -157,7 +157,7 @@ export default function DiscoveryComposer({ session, point, place, onClose, onSa
       <fieldset disabled={busy || started}>
         <div className="micro-row micro-upload-sources">
           <button type="button" onClick={() => photosInput.current?.click()}>Photos & videos</button>
-          <button type="button" onClick={() => setGallery(true)}>Eureka Gallery</button>
+          <button type="button" onClick={() => setGallery(true)}>Ureka Gallery</button>
           <button type="button" onClick={() => videoInput.current?.click()}>Add a video</button>
         </div>
         <input ref={photosInput} aria-label="Photos and videos" hidden type="file" multiple accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm" onChange={(e) => { add(Array.from(e.target.files ?? [])); e.target.value = ""; }} />
@@ -230,7 +230,7 @@ function CloudGallery({ userId, onClose, onAdd }: { userId: string; onClose: () 
     return () => { alive = false; };
   }, [userId]);
   const photos = items.flatMap((o) => o.observation_media.map((m) => ({ ...m, title: o.title })));
-  return <Modal title="Eureka Gallery" onClose={onClose} busy={busy}>
+  return <Modal title="Ureka Gallery" onClose={onClose} busy={busy}>
     <p>Select photos or videos already uploaded to your account. Originals stay in your gallery.</p>
     {loading && <p>Loading your gallery…</p>}
     {!loading && !photos.length && <p>No uploaded media yet. Use Photos & videos to select files from this device.</p>}

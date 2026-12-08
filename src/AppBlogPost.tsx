@@ -286,8 +286,8 @@ export default function AppBlogPost() {
   return (
     <>
     <Helmet>
-      <title>{post.title} | Eureka! Blog</title>
-      <meta name="description" content={`${post.title} — ${post.readTime}. Science writing from the Eureka! microscope team.`} />
+      <title>{post.title} | Ureka! Blog</title>
+      <meta name="description" content={`${post.title} — ${post.readTime}. Science writing from the Ureka! microscope team.`} />
       <link rel="canonical" href={`https://eurekamicroscope.com/blog/${post.slug}`} />
     </Helmet>
     <div style={{

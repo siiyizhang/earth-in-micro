@@ -22,8 +22,8 @@ export default function AppAbout() {
   return (
     <>
     <Helmet>
-      <title>About | Eureka! Microscope</title>
-      <meta name="description" content="Learn about the team behind Eureka! — a portable microscope built to make the microscopic world accessible to everyone." />
+      <title>About | Ureka! Microscope</title>
+      <meta name="description" content="Learn about the team behind Ureka! — a portable microscope built to make the microscopic world accessible to everyone." />
       <link rel="canonical" href="https://eurekamicroscope.com/about" />
     </Helmet>
     <div style={{
@@ -58,7 +58,7 @@ export default function AppAbout() {
 
           {/* Story */}
           <div style={{ flex: "1 1 0", fontSize: isMobile ? 15 : 16, lineHeight: 1.85, color: "rgba(255,255,255,0.7)", letterSpacing: "0.01em" }}>
-            Eureka Microscope was founded by Siyi Zhang, an environmental scientist-turned-entrepreneur fascinated by the invisible world, and Yu Liu, a quantum engineer with a passion for making cutting-edge technology accessible to more people. Siyi became captivated by the micro world during her thesis on marine plankton at ETH Zürich. Inspired by the <a href="https://www.planktoscope.org" target="_blank" rel="noopener noreferrer" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "underline", textDecorationColor: "rgba(255,255,255,0.3)" }}>PlanktoScope project</a> — an open-source plankton imaging device — she saw the potential to bring this kind of optics into a portable, consumer-grade product. Yu, her friend, who enjoys nature too, was immediately drawn in. Together, they set out to build something the world had never seen: a portable microscopic camera that reveals nature in a completely new dimension at an affordable price.
+            Ureka Microscope was founded by Siyi Zhang, an environmental scientist-turned-entrepreneur fascinated by the invisible world, and Yu Liu, a quantum engineer with a passion for making cutting-edge technology accessible to more people. Siyi became captivated by the micro world during her thesis on marine plankton at ETH Zürich. Inspired by the <a href="https://www.planktoscope.org" target="_blank" rel="noopener noreferrer" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "underline", textDecorationColor: "rgba(255,255,255,0.3)" }}>PlanktoScope project</a> — an open-source plankton imaging device — she saw the potential to bring this kind of optics into a portable, consumer-grade product. Yu, her friend, who enjoys nature too, was immediately drawn in. Together, they set out to build something the world had never seen: a portable microscopic camera that reveals nature in a completely new dimension at an affordable price.
           </div>
 
           {/* Two founder photos */}
@@ -117,7 +117,7 @@ export default function AppAbout() {
           </div>
           <div>
             <p style={{ margin: 0, fontSize: isMobile ? 15 : 16, lineHeight: 1.75, color: "rgba(255,255,255,0.7)", letterSpacing: "0.01em" }}>
-              In spring 2026, Sabrina did an exchange semester at ETH Zürich and is currently a product design engineer for Eureka Microscope. She loves designing things to help others and tinkering in makerspaces. In her free time, Sabrina enjoys exploring new places and cultures as well as creating artwork inspired by nature.
+              In spring 2026, Sabrina did an exchange semester at ETH Zürich and is currently a product design engineer for Ureka Microscope. She loves designing things to help others and tinkering in makerspaces. In her free time, Sabrina enjoys exploring new places and cultures as well as creating artwork inspired by nature.
             </p>
           </div>
         </div>

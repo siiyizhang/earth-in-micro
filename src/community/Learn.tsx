@@ -102,7 +102,7 @@ export default function Learn({ userId }: { userId: string }) {
               </p>
             </>
           ) : (
-            <p>Lessons and activities are coming soon, as in the Eureka App.</p>
+            <p>Lessons and activities are coming soon, as in the Ureka App.</p>
           )}
           {error && <p role="alert">{error}</p>}
         </Modal>

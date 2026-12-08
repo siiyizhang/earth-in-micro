@@ -45,8 +45,8 @@ export default function AppBlog() {
   return (
     <>
     <Helmet>
-      <title>Blog | Eureka! Microscope</title>
-      <meta name="description" content="Explore articles about the microscopic world — from diatoms to radiolarians. Science writing for curious minds, by the Eureka! team." />
+      <title>Blog | Ureka! Microscope</title>
+      <meta name="description" content="Explore articles about the microscopic world — from diatoms to radiolarians. Science writing for curious minds, by the Ureka! team." />
       <link rel="canonical" href="https://eurekamicroscope.com/blog" />
     </Helmet>
     <div style={{
