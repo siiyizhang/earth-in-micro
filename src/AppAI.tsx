@@ -77,11 +77,19 @@ const useCases = [
   },
 ]
 
-const specs = [
-  { value: '1.4 μm', label: 'Optical resolution', note: 'Enough to resolve cilia' },
-  { value: '3K', label: 'Image resolution', note: 'Sharp enough for figures and reports' },
-  { value: '150×', label: 'Magnification', note: 'Small to mid-sized plankton and protists' },
-  { value: '>10', label: 'Lens elements', note: 'Corrected for distortion and aberration' },
+/** The two cameras, as labelled on the product rendering. */
+const cameras = [
+  { id: 'overview', name: 'Overview camera', where: 'In the arm, looking down on the whole sample', specs: [
+    ['Magnification', '4×'],
+    ['Lighting', 'Reflected light'],
+    ['Image resolution', '3840 × 2160'],
+  ] },
+  { id: 'closeup', name: 'Close-up camera', where: 'In the base, looking up through the sample', specs: [
+    ['Magnification', '10×'],
+    ['Lighting', 'Bright field and dark field'],
+    ['Image resolution', '2592 × 1944'],
+    ['Optical resolution', '1.4 μm'],
+  ] },
 ]
 
 const steps = [
@@ -98,17 +106,15 @@ const partners = [
     { name: 'Marta Reyes', image: '/images/design-partners/marta-reyes.jpg' },
   ] },
   { name: 'Zurich University of Applied Sciences', url: 'https://www.zhaw.ch/en/', people: [{ name: 'Dr. Dominik Refardt', image: '/images/design-partners/dominik-refardt.webp' }] },
-  { name: 'Biozentrum, University of Basel', url: 'https://www.biozentrum.unibas.ch/', people: [
-    { name: 'Dr. Manon Demulder', image: '/images/testimonials/csm_Manon_Demulder_GL_v2_468fc0b100.jpg' },
-    { name: 'Dr. Adrià Nogales Moral', image: '/images/design-partners/adria-nogales-moral.jpg' },
-  ] },
   { name: 'University of Zurich', url: 'https://www.uzh.ch/en.html', people: [{ name: 'Prof. Thomas Posch', image: '/images/design-partners/thomas-posch.jpeg' }] },
+  { name: 'Biozentrum, University of Basel', url: 'https://www.biozentrum.unibas.ch/', people: [{ name: 'Dr. Adrià Nogales Moral', image: '/images/design-partners/adria-nogales-moral.jpg' }] },
+  { name: 'Gregor Mendel Institute, Austrian Academy of Sciences', url: 'https://www.oeaw.ac.at/gmi/', people: [{ name: 'Dr. Manon Demulder', image: '/images/testimonials/csm_Manon_Demulder_GL_v2_468fc0b100.jpg' }] },
   { name: 'Construction and Transport Directorate, Canton of Bern', url: 'https://www.bvd.be.ch/de/start.html', people: [{ name: 'Stefanie Eyring', image: '/images/design-partners/stefanie-eyring.jpg' }] },
 ]
 
 const advisors = [
   { name: 'Dr. Francesco Pomati', role: 'Group Leader, Department of Aquatic Ecology, Eawag', image: '/images/design-partners/francesco-pomati.jpg' },
-  { name: 'Dr. Urs Ziegler', role: 'Head, Center for Microscopy and Image Analysis, University of Zurich', image: '' },
+  { name: 'Dr. Urs Ziegler', role: 'Head of Facility, Center for Microscopy and Image Analysis, University of Zurich', image: '/images/advisors/urs-ziegler.jpg' },
 ]
 
 const faqs = [
@@ -119,6 +125,43 @@ const faqs = [
   { q: 'Does it work without internet in the field?', a: 'You can capture and view images on site without a connection. If you also need the analysis offline, tell us and we will plan the pilot around it.' },
   { q: 'Which sample holders does it take?', a: 'Slides, counting chambers and Petri dishes. Tell us if you work with well plates.' },
 ]
+
+const SITE = 'https://eurekamicroscope.com'
+const SHARE_IMAGE = `${SITE}/brand/ureka-og-dual-camera.jpg`
+const PAGE_TITLE = 'Portable AI microscope for plankton counting | Ureka'
+const PAGE_DESCRIPTION = 'Ureka is a portable AI microscope for aquatic ecology. Identify and count plankton at the sampling site and check every result against its image.'
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE}/#organization`,
+      name: 'Ureka! GmbH',
+      alternateName: ['Ureka', 'Ureka Microscope'],
+      url: `${SITE}/`,
+      logo: `${SITE}/brand/ureka-favicon-512.png`,
+      email: EMAIL,
+      description: PAGE_DESCRIPTION,
+    },
+    { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Ureka', publisher: { '@id': `${SITE}/#organization` } },
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE}/#webpage`,
+      url: `${SITE}/`,
+      name: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      isPartOf: { '@id': `${SITE}/#website` },
+      about: { '@id': `${SITE}/#organization` },
+      primaryImageOfPage: SHARE_IMAGE,
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE}/#faq`,
+      mainEntity: faqs.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+    },
+  ],
+}
 
 function PilotForm() {
   const [status, setStatus] = useState('')
@@ -171,13 +214,24 @@ export default function AppAI() {
   return <div className="ai-page h-page" data-motion={motionEnabled ? 'running' : 'paused'}>
     <div className="ai-ambient-layer"><AIParticles variant="ambient" animate={motionEnabled} /></div>
     <Helmet>
-      <title>Ureka | Portable AI microscope for aquatic ecology</title>
-      <meta name="description" content="See what’s in your sample, right where you take it. A portable AI microscope that identifies and counts plankton at the sampling site, with every result linked to its image. Pilot units ship summer 2027." />
-      <meta name="robots" content="noindex, nofollow" />
-      <link rel="canonical" href="https://eurekamicroscope.com/" />
-      <meta property="og:title" content="Ureka | See what’s in your sample, right where you take it" />
-      <meta property="og:description" content="A portable AI microscope for aquatic ecology. Identify and count plankton at the sampling site and check every result against its image." />
-      <meta property="og:url" content="https://eurekamicroscope.com/" />
+      <title>{PAGE_TITLE}</title>
+      <meta name="description" content={PAGE_DESCRIPTION} />
+      <meta name="robots" content="index, follow, max-image-preview:large" />
+      <link rel="canonical" href={`${SITE}/`} />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Ureka" />
+      <meta property="og:title" content="See what’s in your sample, right where you take it | Ureka" />
+      <meta property="og:description" content={PAGE_DESCRIPTION} />
+      <meta property="og:url" content={`${SITE}/`} />
+      <meta property="og:image" content={SHARE_IMAGE} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="The Ureka portable microscope with its camera arm above the sample stage" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content="See what’s in your sample, right where you take it | Ureka" />
+      <meta name="twitter:description" content={PAGE_DESCRIPTION} />
+      <meta name="twitter:image" content={SHARE_IMAGE} />
+      <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
     </Helmet>
     <a className="ai-skip-link" href="#ai-main">Skip to content</a>
 
@@ -208,7 +262,7 @@ export default function AppAI() {
           <video ref={heroVideo} src={conceptVideo} poster={conceptPoster} muted loop playsInline autoPlay={motionEnabled} preload="metadata" aria-label="Rendering of the Ureka microscope with a sample plate lowering onto its stage" />
           <figcaption>Pilot design, rendered</figcaption>
         </figure>
-        <p className="h-hero-trust">Developed with researchers at <span>Eawag</span>, <span>ZHAW</span>, <span>the University of Basel</span>, <span>the University of Zurich</span> and <span>the Canton of Bern</span>.</p>
+        <p className="h-hero-trust">Developed with researchers at <span>Eawag</span>, <span>ZHAW</span>, <span>the University of Zurich</span>, <span>the University of Basel</span>, <span>the Gregor Mendel Institute in Vienna</span> and <span>the Canton of Bern</span>.</p>
       </section>
 
       <section id="use-cases" className="ai-section h-cases" aria-label="Use cases">
@@ -249,24 +303,45 @@ export default function AppAI() {
       <section id="how-it-works" className="ai-section h-how" aria-labelledby="how-title">
         <h2 id="how-title" className="h-title">Four steps from a drop of water to a spreadsheet</h2>
         <ol className="h-steps">{steps.map((step, i) => <li key={step.title}><span>{i + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
-        <div className="h-how-grid">
-          <div className="h-how-video">
-            <video controls playsInline preload="none" width="1280" height="720" poster={conceptPoster} src={conceptVideo} aria-label="Ureka microscope product video" />
-          </div>
-          <dl className="h-specs">{specs.map(spec => <div key={spec.label}><dt>{spec.label}</dt><dd><strong>{spec.value}</strong><span>{spec.note}</span></dd></div>)}</dl>
+      </section>
+
+      <section id="cameras" className="ai-section h-cams" aria-labelledby="cams-title">
+        <div className="h-cams-head">
+          <h2 id="cams-title" className="h-title">An overview and a <span className="h-nowrap">close-up</span> of the same spot</h2>
+          <p>Ureka has two cameras on one optical axis. The overview camera in the arm looks down on the whole sample, and the close-up camera in the base looks up through it. Each has its own magnification, lighting and sensor, and you see both live.</p>
         </div>
+        <figure className="h-cams-figure">
+          <div className="h-cams-stage">
+            <img src="/images/product/ureka-dual-camera.webp" srcSet="/images/product/ureka-dual-camera-1200.webp 1200w, /images/product/ureka-dual-camera.webp 2400w" sizes="(max-width: 900px) 100vw, 1300px" width="2400" height="1350" loading="lazy" alt="The Ureka microscope: an arm holds the overview camera above the sample stage, and the base holds the close-up camera below it" />
+            <svg className="h-cams-lines" viewBox="0 0 1600 900" aria-hidden="true">
+              <line className="h-cams-axis" x1="699" y1="318" x2="699" y2="545" />
+              <polyline className="h-cams-leader" points="1150,120 980,120 793,166" />
+              <polyline className="h-cams-leader" points="450,575 610,575 699,545" />
+              <circle className="h-cams-dot" cx="793" cy="166" r="7" />
+              <circle className="h-cams-dot" cx="699" cy="545" r="7" />
+              <g className="h-cams-marker"><circle cx="830" cy="125" r="26" /><text x="830" y="134">1</text></g>
+              <g className="h-cams-marker"><circle cx="740" cy="590" r="26" /><text x="740" y="599">2</text></g>
+            </svg>
+            {cameras.map((camera, i) => <div key={camera.id} className={`h-cam is-${camera.id}`}>
+              <h3><span aria-hidden="true">{i + 1}</span>{camera.name}</h3>
+              <p>{camera.where}</p>
+              <dl>{camera.specs.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+            </div>)}
+          </div>
+          <figcaption>Pilot design, rendered. The dashed line is the optical axis both cameras share.</figcaption>
+        </figure>
         <div className="h-devices">
           <MicroscopeDevices />
-          <p>Live view and results on your laptop, tablet or phone.</p>
+          <p>Both views stream live to your laptop, tablet or phone.</p>
         </div>
       </section>
 
       <section id="partners" className="ai-section h-partners" aria-labelledby="partners-title">
-        <h2 id="partners-title" className="h-title">Five research groups have signed letters of intent for the pilot</h2>
+        <h2 id="partners-title" className="h-title">The researchers we are building Ureka with</h2>
         <div className="h-partners-grid">
           <blockquote className="h-quote">
             <p>“We would sample blindly without it.”</p>
-            <footer>Postdoctoral researcher, University of Basel, on checking samples in the field</footer>
+            <footer>Dr. Manon Demulder and Dr. Adrià Nogales Moral, on checking glacier algae samples in the field</footer>
           </blockquote>
           <div className="h-testimonials">
             <LazyVideo className="h-testimonial" src="/video/Testimonial Francesco.mp4" poster="/video/posters/testimonial-francesco.jpg" label="Dr. Francesco Pomati, Eawag, talking about Ureka" play={motionEnabled} />
