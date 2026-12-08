@@ -59,8 +59,8 @@ const useCases = [
   {
     id: 'field-check', tag: '01 · In-situ check',
     title: <>Know what you caught <em>before you leave the site.</em></>,
-    body: 'Put a drop of your sample under Ureka at the lake, the river or the glacier. See whether the organisms you came for are there, and decide on the spot whether to sample again.',
-    points: ['Phytoplankton and zooplankton', 'Snow and soil algae', 'Fungi and hyphae'],
+    body: 'Put a drop of your sample under Ureka at the lake, the river or the glacier. Connect your phone and see the live image right away. Check whether the organisms you came for are there, and decide on the spot whether to sample again.',
+    points: ['Live view on your phone, no laptop needed', 'Phytoplankton, zooplankton and snow algae', 'Fungi and hyphae'],
   },
   {
     id: 'count-identify', tag: '02 · Counting and identification',
@@ -244,6 +244,7 @@ export default function AppAI() {
             {index === 0 && <div className="h-field">
               <figure className="h-field-photo">
                 <img src="/images/step1/glacier.webp" width="1600" height="2133" loading="lazy" alt="Dr. Adrià Nogales Moral from the University of Basel examining a snow algae sample with Ureka on a glacier" />
+                <span className="h-phone-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="currentColor" strokeWidth="1.5"/><path d="M11 18.5h2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>Live view on your phone</span>
                 <figcaption>Dr. Adrià Nogales Moral, University of Basel, checking snow algae on a glacier in Valais</figcaption>
               </figure>
               <figure className="h-field-result">

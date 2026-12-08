@@ -179,3 +179,6 @@
 @media (max-width: 650px) {
   .h-page .h-field-result { margin: 14px 0 0 !important; }
 }
+.h-page .h-field-photo { position: relative; }
+.h-page .h-phone-chip { position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: #0d1c1ccc; border: 1px solid #c7f4f340; color: #dffbfa; font-size: 13px; backdrop-filter: blur(8px); }
+.h-page .h-phone-chip svg { color: var(--ai-accent); }
