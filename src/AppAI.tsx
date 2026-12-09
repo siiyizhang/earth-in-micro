@@ -129,7 +129,7 @@ const useCases = [
   {
     id: 'count-identify',
     title: 'Less time, higher reproducibility',
-    points: ['Work with counting chambers, slides and Petri dishes', 'Raw images saved for further analysis and quality control'],
+    points: ['Work with counting chambers, slides, Petri dishes and well plates', 'Raw images saved for further analysis and quality control'],
   },
 ]
 
