@@ -314,6 +314,9 @@ export default function AppAI() {
     <main id="ai-main">
       <section className="ai-section h-hero">
         <HeroScenes animate={motionEnabled} />
+        <a className="h-hero-eth" href="https://ethz.ch/en/industry/entrepreneurship.html" target="_blank" rel="noreferrer">
+          <img src="/brand/eth-startup-logo-vertical-white.png" width="600" height="294" alt="ETH Zurich Start-up" />
+        </a>
         <div className="h-hero-copy">
           <h1>Check your sample, anywhere</h1>
           <p className="h-lede">An AI-powered compact microscope to accelerate discoveries.</p>

@@ -97,6 +97,11 @@ export function SiteFooter() {
       <span>Make microscopy more accessible</span>
       <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
       <Link to="/about">About Ureka</Link>
-      <small>© {new Date().getFullYear()} Ureka! GmbH</small>
+      <div className="ai-footer-base">
+        <small>© {new Date().getFullYear()} Ureka! GmbH</small>
+        <a className="ai-footer-eth" href="https://ethz.ch/en/industry/entrepreneurship.html" target="_blank" rel="noreferrer">
+          <img src="/brand/eth-startup-logo-white.png" width="1040" height="184" alt="ETH Zurich Start-up" loading="lazy" />
+        </a>
+      </div>
   </footer>
 }

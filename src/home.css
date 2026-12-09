@@ -493,3 +493,17 @@ html[data-cta] .h-page .ai-nav-cta, html[data-cta] .h-page .ai-button-primary, h
 
 /* Hero subtitle is one line now, not bullets (Siyi, 2026-12-09). */
 .h-page p.h-lede { display: block; text-align: center; text-wrap: balance; }
+
+/* ETH Start-up label in the footer's bottom row, opposite the copyright (Siyi, 2026-12-09). */
+.ai-page .ai-footer .ai-footer-base { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid var(--ai-line); padding-top: 19px; }
+.ai-page .ai-footer .ai-footer-base small { border-top: 0; padding-top: 0; }
+.ai-page .ai-footer .ai-footer-eth { display: block; line-height: 0; opacity: .78; transition: opacity .2s; }
+.ai-page .ai-footer .ai-footer-eth:hover { opacity: 1; }
+.ai-page .ai-footer .ai-footer-eth img { height: 26px; width: auto; }
+
+/* ETH Start-up label in the hero's top-right corner, under the nav CTA (Siyi, 2026-12-09); the bottom corner collided with the product render on wide screens. */
+.h-page .h-hero-eth { position: absolute; z-index: 2; right: calc(4.8vw + 28px); top: 28px; line-height: 0; opacity: .8; transition: opacity .2s; filter: drop-shadow(0 1px 6px #0006); }
+.h-page .h-hero-eth:hover { opacity: 1; }
+.h-page .h-hero-eth img { height: 58px; width: auto; }
+/* On phones the corner falls on the product image; the footer still carries the label there. */
+@media (max-width: 650px) { .h-page .h-hero-eth { display: none; } }
