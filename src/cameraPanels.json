@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Overview camera (stereomicroscope)",
+    "specs": [
+      [
+        "Field of View",
+        "20 × 15 mm"
+      ],
+      [
+        "Lighting",
+        "Dark field"
+      ],
+      [
+        "Image resolution",
+        "1920 × 1440"
+      ],
+      [
+        "Optical resolution",
+        "17.5 μm"
+      ]
+    ]
+  },
+  {
+    "name": "Close-up camera (inverted microscope)",
+    "specs": [
+      [
+        "Field of View",
+        "1.88 × 1.41 mm"
+      ],
+      [
+        "Lighting",
+        "Bright field, dark field"
+      ],
+      [
+        "Image resolution",
+        "2880 × 2160"
+      ],
+      [
+        "Optical resolution",
+        "1.4 μm"
+      ]
+    ]
+  }
+]

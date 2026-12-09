@@ -24,15 +24,15 @@ export default function DaphniaMeasurement({ animate = true, compact = false, on
       const key = `${s.completed}:${s.phase}`
       if (key !== previous) { previous = key; setReadout({ completed: s.completed, phase: s.phase }) }
       ctx.clearRect(0, 0, width, height)
-      const top = compact ? 24 : 126, bottom = width < 400 ? 270 : 210
-      const available = Math.max(110, height - top - bottom)
-      const cx = width / 2, cy = top + available / 2
-      const large = Math.min(width * .69, available * .76)
-      const pitch = Math.min(width / 8.1, available / 8.1)
+      const available = Math.max(1, Math.min(width, height) - 12)
+      const cx = width / 2, cy = height / 2
+      const large = available / 1.12
+      // At the furthest stop the plate extends 3.61 pitches from the objective.
+      const pitch = available / 7.3
       const diameter = large * (1 - s.zoom) + pitch * .77 * s.zoom
       const spacing = pitch * s.zoom + large * 1.3 * (1 - s.zoom)
       const active = new Set(wellScanOrder.slice(0, s.completed))
-      ctx.save(); ctx.beginPath(); ctx.rect(12, top - 10, width - 24, available + 20); ctx.clip(); ctx.globalAlpha = s.opacity
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, width, height); ctx.clip(); ctx.globalAlpha = s.opacity
       // World coordinates translate beneath a stationary central objective.
       const ox = cx - s.col * spacing, oy = cy - s.row * spacing
       if (s.zoom > 0) {
@@ -97,9 +97,6 @@ export default function DaphniaMeasurement({ animate = true, compact = false, on
           ctx.fillStyle = deadDetected ? '#934343' : `rgba(116,249,247,${pulse})`
           ctx.beginPath(); ctx.arc(x + dx, y + dy, 2, 0, Math.PI * 2); ctx.fill(); ctx.restore()
 
-        }
-        if (s.zoom > .9 && !compact) {
-          ctx.fillStyle = deadDetected ? '#d7948e' : '#88bdbc'; ctx.font = '14px "DM Sans", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(well.id, x, y - r - 3)
         }
         ctx.restore()
       })

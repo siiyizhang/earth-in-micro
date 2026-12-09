@@ -20,19 +20,17 @@ export default function ScenedesmusCount({ animate = true, compact = false, onCy
       if (!ctx) return
       const time = elapsed.current, state = countScanState(time, moving)
       ctx.clearRect(0, 0, width, height)
-      const insetTop = compact ? 12 : 125, bottom = compact ? 70 : 82
-      const available = Math.max(40, height - insetTop - bottom)
-      // Leave room above and below the stationary objective for stage travel.
-      const scale = Math.min(width * .86 / W, available / (FIELD + 2 * OFFSET))
+      // The slide only travels upward. Reserve that space once, above the objective.
+      const scale = Math.max(.001, Math.min((width - 12) / W, (height - 12) / (FIELD + OFFSET)))
       const fw = W * scale, fh = FIELD * scale
       const left = (width - fw) / 2
-      const fy = insetTop + (available - fh) / 2
+      const fy = (height - fh + OFFSET * scale) / 2
       const sampleTop = fy - state.travel * OFFSET * scale
       const line = (x1: number, y1: number, x2: number, y2: number) => {
         ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke()
       }
       ctx.save()
-      ctx.beginPath(); ctx.rect(left, insetTop, fw, available); ctx.clip()
+      ctx.beginPath(); ctx.rect(left, 0, fw, height); ctx.clip()
       ctx.globalAlpha = state.opacity
       // A single mosaic: the lower acquisition starts at y=400, sharing the
       // upper field's y=400..600 strip. Only its new y=600..1000 strip is added.

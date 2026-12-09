@@ -1,4 +1,5 @@
 import type { DaphniaPose } from './daphniaMotion'
+import { drawBodyGrain } from './specimenGrain'
 type V3 = [number, number, number]
 type Dot = { p: V3; light: number }
 // Lateral breadth and dorsoventral thickness are different: turning changes
@@ -102,8 +103,7 @@ export function makeDaphniaRenderer() {
     // defines the body boundary in every orientation.
     for (const dot of dots) {
       const [x,y,z] = project(dot.p)
-      ctx.fillStyle = `rgba(10,191,188,${(.13+dot.light*.52)*(z>0?1:.55)})`
-      ctx.beginPath(); ctx.arc(x,y,.25+dot.light*.38,0,Math.PI*2);ctx.fill()
+      drawBodyGrain(ctx, x, y, dot.light, z > 0)
     }
     particlePath(gut,'#b9e9a7d0',4.4,11)
     for (const [eggIndex, egg] of eggs.entries()) {

@@ -21,16 +21,15 @@ export default function ParasiteClassification({animate=true,compact=false,onCyc
     const media=window.matchMedia('(prefers-reduced-motion: reduce)')
     const mucus=document.createElement('canvas'),mucusCtx=mucus.getContext('2d')
     let mucusScale=0
-    let moving=animate&&!media.matches,frame=0,last=0,visible=false,disposed=false,w=1,h=1,top=20,key=''
+    let moving=animate&&!media.matches,frame=0,last=0,visible=false,disposed=false,w=1,h=1,key=''
     function draw(){
       if(!ctx)return
       const s=parasiteScanState(elapsed.current,moving)
       const next=`${s.found.length}:${s.phase}:${s.field}`
       if(key!==next){key=next;setReadout(s)}
       ctx.clearRect(0,0,w,h)
-      const bottom=w<400?225:180,available=Math.max(100,h-top-bottom)
-      const scale=Math.min(w*.86/1000,available/690),fw=1000*scale,fh=520*scale
-      const left=(w-fw)/2,fy=top+(available-fh)/2,sy=fy-s.offset*scale
+      const scale=Math.max(.001,Math.min((w-12)/1000,(h-12)/520)),fw=1000*scale,fh=520*scale
+      const left=(w-fw)/2,fy=(h-fh)/2,sy=fy-s.offset*scale
       const found=new Set(s.found.map(p=>p.id))
       ctx.save();ctx.beginPath();ctx.rect(left-4,fy-4,fw+8,fh+8);ctx.clip();ctx.globalAlpha=s.opacity
       // Cache the translucent particle texture; it travels with the slide and
@@ -70,9 +69,8 @@ export default function ParasiteClassification({animate=true,compact=false,onCyc
     }
     function tick(now:number){frame=0;if(disposed||!visible||document.hidden||!moving)return;if(now-last>=33){elapsed.current+=Math.min((now-last)/1000,.1)*2;last=now;if(onCycleComplete&&elapsed.current>=CLASSIFICATION_CYCLE_SECONDS){onCycleComplete();return}draw()}frame=requestAnimationFrame(tick)}
     function resume(){if(!frame&&visible&&!document.hidden&&moving&&!disposed){last=performance.now();frame=requestAnimationFrame(tick)}}
-    const prompt=canvas.parentElement?.parentElement?.querySelector<HTMLElement>('.ai-floating-prompt')
-    function resize(){const r=canvas!.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);top=compact?12:prompt?Math.max(150,prompt.offsetTop+prompt.offsetHeight+24):220;const dpr=Math.min(window.devicePixelRatio||1,2);canvas!.width=Math.round(w*dpr);canvas!.height=Math.round(h*dpr);ctx!.setTransform(dpr,0,0,dpr,0,0);draw()}
-    const ro=new ResizeObserver(resize);ro.observe(canvas);if(prompt)ro.observe(prompt)
+    function resize(){const r=canvas!.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);const dpr=Math.min(window.devicePixelRatio||1,2);canvas!.width=Math.round(w*dpr);canvas!.height=Math.round(h*dpr);ctx!.setTransform(dpr,0,0,dpr,0,0);draw()}
+    const ro=new ResizeObserver(resize);ro.observe(canvas)
     const io=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??false;if(visible)resume();else{cancelAnimationFrame(frame);frame=0}});io.observe(canvas)
     const visibility=()=>{cancelAnimationFrame(frame);frame=0;resume()}
     const motionChange=()=>{moving=animate&&!media.matches;cancelAnimationFrame(frame);frame=0;draw();resume()}

@@ -1,129 +1,77 @@
-import { useSyncExternalStore } from "react";
-import { Helmet } from "react-helmet-async";
-import NavBar from "./components/NavBar";
+import { useSyncExternalStore } from 'react'
+import { Helmet } from 'react-helmet-async'
+import AIParticles from './AIParticles'
+import { SiteFooter, SiteHeader } from './SiteChrome'
+import './ai.css'
+import './home.css'
+import './about.css'
 
-const FONTS = {
-  serif: "'Yaroop', serif",
-  sans: "'Inter', sans-serif",
-};
+const team = [
+  {
+    name: 'Siyi Zhang', role: 'Co-founder & CEO',
+    degree: 'MSc in Environmental Science', school: 'ETH Zürich',
+    bio: 'Siyi studied marine plankton at ETH Zürich. Her fascination with the organisms in a drop of water led her from environmental science to building Ureka.',
+  },
+  {
+    name: 'Yu Liu', role: 'Co-founder & CTO',
+    degree: 'MSc in Quantum Engineering', school: 'ETH Zürich',
+    bio: 'Yu is a fullstack engineer. He wants to put precision instruments in the hands of more people.',
+  },
+  {
+    name: 'Sabrina Williams', role: 'Product Design Engineer', photo: '/images/team/Sabrina.png',
+    degree: 'BSc in Mechanical Engineering and Robotics', school: 'Massachusetts Institute of Technology',
+    bio: 'Sabrina spent spring 2026 on exchange at ETH Zürich. She designs for the people who use her products and spends her free time in makerspaces, travelling and making art inspired by nature.',
+  },
+]
 
-
-function useIsMobile(bp = 640) {
-  return useSyncExternalStore(
-    (cb) => { window.addEventListener("resize", cb); return () => window.removeEventListener("resize", cb); },
-    () => window.innerWidth < bp,
-    () => false,
-  );
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+function subscribe(update: () => void) {
+  motion.addEventListener('change', update)
+  return () => motion.removeEventListener('change', update)
 }
 
 export default function AppAbout() {
-  const isMobile = useIsMobile();
-
-  return (
-    <>
+  const reduced = useSyncExternalStore(subscribe, () => motion.matches)
+  return <div className="ai-page h-page about-page">
     <Helmet>
-      <title>About | Ureka! Microscope</title>
-      <meta name="description" content="Learn about the team behind Ureka! — a portable microscope built to make the microscopic world accessible to everyone." />
+      <title>About Ureka | Our team</title>
+      <meta name="description" content="Meet the team behind Ureka, a portable microscope for the field and the lab." />
       <link rel="canonical" href="https://eurekamicroscope.com/about" />
     </Helmet>
-    <div style={{
-      height: "100dvh",
-      overflowY: "auto",
-      background: "#06090f",
-      fontFamily: FONTS.sans,
-      color: "rgba(255,255,255,0.88)",
-    }}>
-
-      <NavBar alwaysVisible />
-
-      {/* ── Content ── */}
-      <div style={{
-        maxWidth: 960,
-        margin: "0 auto",
-        padding: isMobile ? "100px 24px 60px" : "120px clamp(24px,6vw,80px) 80px",
-      }}>
-
-        {/* Heading */}
-        <h1 style={{
-          fontFamily: FONTS.serif, fontWeight: 100,
-          fontSize: isMobile ? "clamp(32px,10vw,48px)" : "clamp(40px,5vw,64px)",
-          letterSpacing: "0.02em", color: "rgba(255,255,255,0.92)",
-          margin: "0 0 40px",
-        }}>
-          About Us
-        </h1>
-
-        {/* Founders narrative */}
-        <div style={{ display: "flex", flexDirection: isMobile ? "column" : "row", gap: isMobile ? 40 : 64, alignItems: "flex-start" }}>
-
-          {/* Story */}
-          <div style={{ flex: "1 1 0", fontSize: isMobile ? 15 : 16, lineHeight: 1.85, color: "rgba(255,255,255,0.7)", letterSpacing: "0.01em" }}>
-            Ureka Microscope was founded by Siyi Zhang, an environmental scientist-turned-entrepreneur fascinated by the invisible world, and Yu Liu, a quantum engineer with a passion for making cutting-edge technology accessible to more people. Siyi became captivated by the micro world during her thesis on marine plankton at ETH Zürich. Inspired by the <a href="https://www.planktoscope.org" target="_blank" rel="noopener noreferrer" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "underline", textDecorationColor: "rgba(255,255,255,0.3)" }}>PlanktoScope project</a> — an open-source plankton imaging device — she saw the potential to bring this kind of optics into a portable, consumer-grade product. Yu, her friend, who enjoys nature too, was immediately drawn in. Together, they set out to build something the world had never seen: a portable microscopic camera that reveals nature in a completely new dimension at an affordable price.
-          </div>
-
-          {/* Two founder photos */}
-          <div style={{ display: "flex", flexDirection: "row", gap: isMobile ? 24 : 32, alignItems: "flex-start", flexShrink: 0 }}>
-            {[
-              { img: "/images/team/siyi.avif", name: "Siyi Zhang", role: "CEO", credentials: ["MSc. Environmental Science", "ETH Zurich, Switzerland"] },
-              { img: "/images/team/yu.avif",   name: "Yu Liu",     role: "CTO", credentials: ["MSc. Quantum Engineering",    "ETH Zurich, Switzerland"] },
-            ].map(({ img, name, role, credentials }) => (
-              <div key={name} style={{ display: "flex", flexDirection: "column", gap: 10, minWidth: 120 }}>
-                <img src={img} alt={name} style={{ width: isMobile ? 110 : 130, height: isMobile ? 110 : 130, borderRadius: "50%", objectFit: "cover", display: "block" }} />
-                <div>
-                  <div style={{ fontFamily: FONTS.sans, fontWeight: 600, fontSize: isMobile ? 15 : 16, color: "rgba(255,255,255,0.92)", marginBottom: 2 }}>{name}</div>
-                  <div style={{ fontSize: 13, color: "rgba(255,255,255,0.45)", marginBottom: 8 }}>{role}</div>
-                  {credentials.map(c => (
-                    <div key={c} style={{ fontSize: 13, color: "rgba(255,255,255,0.55)", lineHeight: 1.5 }}>{c}</div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
+    <div className="ai-ambient-layer"><AIParticles variant="ambient" animate={!reduced} /></div>
+    <SiteHeader about />
+    <main id="ai-main">
+      <section className="ai-section about-mission" aria-labelledby="mission-heading">
+        <img className="about-landscape" src="/images/hero-scenes/lake.webp"
+          srcSet="/images/hero-scenes/lake-1280.webp 1280w, /images/hero-scenes/lake.webp 1920w"
+          sizes="100vw" fetchPriority="high" alt="" />
+        <p>About Ureka</p>
+        <h1 id="mission-heading">We empower discoveries by redesigning how humans interact with microscopes.</h1>
+      </section>
+      <section className="ai-section about-team" aria-labelledby="team-heading">
+        <h2 id="team-heading">Meet the team</h2>
+        <figure className="about-founders">
+          <img src="/images/team/uportunity_fall_26-8062.jpg" width="3000" height="2000"
+            alt="Yu Liu on the left and Siyi Zhang on the right" loading="lazy" />
+          <figcaption>
+            <span>Co-founders Yu Liu and Siyi Zhang</span>
+            <a className="h-link" href="https://entrepreneurship.ethz.ch/startups-spinoffs/uportunity-eth-start-up-accelerator/uportunity-start-ups/eureka.html"
+              target="_blank" rel="noopener noreferrer">
+              ETH Zürich UPortunity <span aria-hidden="true">↗</span>
+            </a>
+          </figcaption>
+        </figure>
+        <div className="about-people">
+          {team.map(person => <article key={person.name} className={person.photo ? 'about-profile-row' : undefined}>
+            {person.photo && <img src={person.photo} alt="" width="92" height="92" loading="lazy" />}
+            <h3>{person.name}</h3>
+            <p className="about-role">{person.role}</p>
+            <p className="about-bio">{person.bio}</p>
+            <p className="about-education">{person.degree}{person.photo ? ' · ' : <br />}{person.school}</p>
+          </article>)}
         </div>
-
-        {/* ── Sabrina ── */}
-        <div style={{
-          display: "flex",
-          flexDirection: isMobile ? "column" : "row",
-          gap: isMobile ? 24 : 48,
-          alignItems: "flex-start",
-          marginTop: isMobile ? 48 : 72,
-          paddingTop: isMobile ? 48 : 72,
-          borderTop: "1px solid rgba(255,255,255,0.08)",
-        }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 10, flexShrink: 0, minWidth: 120 }}>
-            <img
-              src="/images/team/Sabrina.png"
-              alt="Sabrina Williams"
-              style={{
-                width: isMobile ? 110 : 130,
-                height: isMobile ? 110 : 130,
-                borderRadius: "50%",
-                objectFit: "cover",
-                display: "block",
-              }}
-            />
-            <div>
-              <div style={{ fontFamily: FONTS.sans, fontWeight: 600, fontSize: isMobile ? 15 : 16, color: "rgba(255,255,255,0.92)", marginBottom: 2 }}>
-                Sabrina Williams
-              </div>
-              <div style={{ fontSize: 13, color: "rgba(255,255,255,0.45)", marginBottom: 8 }}>
-                Product Design Engineer
-              </div>
-              <div style={{ fontSize: 13, color: "rgba(255,255,255,0.55)", lineHeight: 1.5 }}>BSc. Mechanical Engineering and Robotics</div>
-              <div style={{ fontSize: 13, color: "rgba(255,255,255,0.55)", lineHeight: 1.5 }}>Massachusetts Institute of Technology</div>
-            </div>
-          </div>
-          <div>
-            <p style={{ margin: 0, fontSize: isMobile ? 15 : 16, lineHeight: 1.75, color: "rgba(255,255,255,0.7)", letterSpacing: "0.01em" }}>
-              In spring 2026, Sabrina did an exchange semester at ETH Zürich and is currently a product design engineer for Ureka Microscope. She loves designing things to help others and tinkering in makerspaces. In her free time, Sabrina enjoys exploring new places and cultures as well as creating artwork inspired by nature.
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-    </>
-  );
+      </section>
+    </main>
+    <SiteFooter />
+  </div>
 }

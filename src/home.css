@@ -1,0 +1,495 @@
+/*
+  Homepage for aquatic-ecology labs, layered on ai.css (header, buttons, particle stages).
+  Palette, named after a lake: depth #0c2224 (ground), shallows #13302f (panels), foam #e9f2ef (text),
+  silt #9cb3af (secondary text), water #86d9cf (accent and particles), chlorophyll #cfe38a (detections only).
+  Type: Archivo throughout. Headlines use its expanded width, like the engraved names on lab instruments;
+  body text stays at normal width. One family, two widths, no italics.
+  Motion: the particle animations only.
+*/
+.h-page {
+  --ai-bg: #0c2224; --ai-accent: #86d9cf; --ai-text: #e9f2ef;
+  --h-panel: #13302f; --h-silt: #9cb3af; --h-line: #cfe9e41f; --h-chloro: #cfe38a;
+  --h-sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--h-sans); font-size: 16px; line-height: 1.6;
+  background: radial-gradient(120% 60% at 80% 0%, #13383a 0%, transparent 60%), var(--ai-bg);
+}
+.h-page main, .h-page .ai-footer { position: relative; z-index: 1; }
+.h-page h1, .h-page h2, .h-page h3 { font-family: var(--h-sans); text-wrap: balance; }
+.h-page p, .h-page dd, .h-page li { text-wrap: pretty; }
+.h-page h1, .h-page h2, .h-page .h-title { font-stretch: 118%; font-weight: 560; letter-spacing: -.025em; color: var(--ai-text); }
+.h-page h2, .h-page .h-title { font-size: clamp(30px, 3vw, 44px); line-height: 1.1; max-width: 22ch; }
+.h-page h3 { font-weight: 600; letter-spacing: -.01em; }
+.h-page .ai-header { font-family: var(--h-sans); background: #10302fcc; }
+.h-page .ai-nav { color: #c4d6d3; }
+.h-page .ai-nav-cta { border-bottom: 0; padding: 8px 16px; border-radius: 999px; background: var(--ai-accent); color: #0b2223; font-weight: 500; }
+.h-page .ai-nav-cta:hover { background: #a6e6de; }
+.h-page .ai-button { justify-content: center; font-size: 16px; font-weight: 500; border-radius: 999px; padding: 15px 26px; }
+.h-page .ai-button-primary { background: var(--ai-accent); color: #0b2223; }
+.h-page .ai-button-primary:hover { background: #a6e6de; }
+.h-page .h-link { display: inline-flex; align-items: center; gap: 6px; color: var(--ai-text); font-size: 16px; text-decoration: underline; text-decoration-color: #86d9cf80; text-underline-offset: 5px; transition: text-decoration-color .2s, color .2s; }
+.h-page .h-link:hover { color: var(--ai-accent); text-decoration-color: var(--ai-accent); }
+
+/* Hero: the headline is the one loud element on the page. */
+.h-page .h-hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 88px; padding-bottom: 48px; }
+.h-page .h-hero-copy { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; }
+.h-page { overflow-x: clip; }
+.h-page .h-hero { position: relative; }
+.h-page .h-hero-stage { z-index: 1; }
+/* Field scenes behind the headline: full-bleed, darkened to the lake palette, fading out towards the product. */
+.h-page .h-scenes { position: absolute; z-index: 0; top: -120px; left: 50%; width: 100vw; height: clamp(640px, 86vh, 900px); transform: translateX(-50%); overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 96%); mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 96%); }
+.h-page .h-scenes img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.8s ease; filter: saturate(.85) brightness(.85); transform-origin: 50% 60%; }
+.h-page .h-scenes img.is-active { opacity: 1; }
+.h-page .h-scenes img.is-active, .h-page .h-scenes img.is-prev { animation: h-scene-drift 9s linear forwards; }
+.h-page[data-motion='paused'] .h-scenes img { animation-play-state: paused; transition: none; }
+.h-page .h-scenes::after { content: ""; position: absolute; inset: 0; opacity: .8; background: radial-gradient(60% 46% at 50% 44%, #000000a6 0%, #0000006b 55%, transparent 100%), linear-gradient(to bottom, #00000094 0%, #00000040 35%, #00000094 70%, #000000e6 100%); }
+.h-page .h-hero h1, .h-page .h-lede, .h-page .h-hero .h-link { text-shadow: 0 1px 2px #0000004d, 0 4px 28px #00000080; }
+@keyframes h-scene-drift { from { transform: scale(1.08); } to { transform: scale(1); } }
+.h-page .h-hero h1 { font-size: clamp(44px, 5.2vw, 80px); line-height: 1; font-stretch: 125%; font-weight: 600; letter-spacing: -.035em; margin: 0 0 30px; max-width: 18ch; text-wrap: balance; }
+.h-page .h-lede { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 6px; max-width: 100%; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.45; color: #cddcd8; }
+.h-page .h-lede li { display: flex; align-items: baseline; gap: 14px; text-wrap: pretty; }
+.h-page .h-lede li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ai-accent); flex-shrink: 0; transform: translateY(-3px); }
+.h-page .h-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 28px; margin-top: 34px; }
+.h-page .h-actions { flex-direction: column; gap: 18px; width: 100%; }
+.h-page .h-waitlist { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 6px; border-radius: 999px; background: #0c2224cc; border: 1px solid #cfe9e433; backdrop-filter: blur(8px); width: 100%; max-width: 540px; box-sizing: border-box; }
+.h-page .h-waitlist input { flex: 1 1 220px; min-width: 0; padding: 12px 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ai-text); font: 16px var(--h-sans); outline: none; }
+.h-page .h-waitlist input::placeholder { color: #8aa29e; }
+.h-page .h-waitlist .ai-button { flex: 0 0 auto; white-space: nowrap; }
+.h-page .h-waitlist .ai-button:disabled { opacity: .7; cursor: progress; }
+.h-page .h-waitlist-error { flex-basis: 100%; margin: 4px 12px 6px; font-size: 14px; color: #f2c6b4; text-align: left; }
+.h-page .h-waitlist-error a { color: inherit; }
+.h-page .h-waitlist-done { margin: 0; padding: 14px 22px; border-radius: 999px; background: #0c2224cc; border: 1px solid var(--ai-accent); font-size: 16px; }
+.h-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 560px) { .h-page .h-waitlist { border-radius: 20px; } .h-page .h-waitlist .ai-button { flex: 1 1 100%; } .h-page .ai-nav-cta { white-space: nowrap; padding: 8px 12px; font-size: 14px; } }
+.h-page .h-hero-stage { position: relative; width: min(100%, 1080px); margin-top: 56px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: end; gap: 0; }
+.h-page .h-hero-stage::before { content: ""; position: absolute; inset: 8% 6% -4%; background: radial-gradient(50% 50% at 50% 55%, #86d9cf26, transparent 70%); pointer-events: none; }
+.h-page .h-hero-device, .h-page .h-hero-phone { position: relative; margin: 0; }
+.h-page .h-hero-device img { width: 100%; max-width: 600px; height: auto; display: block; margin-left: auto; -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 99%); mask-image: linear-gradient(to bottom, #000 88%, transparent 99%); }
+.h-page .h-hero-phone { margin-left: -10%; margin-bottom: 9%; z-index: 1; }
+.h-page .h-hero-phone video { width: 100%; height: auto; aspect-ratio: 974 / 472; display: block; border-radius: 7.6% / 15.6%; background: #0b0c0e; box-shadow: 0 40px 70px #010a0acc; }
+.h-page .h-hero-phone figcaption { padding-left: 3%; }
+.h-page .h-hero-partners { width: 100%; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--h-line); text-align: left; position: relative; z-index: 1; }
+.h-page .h-hero-partners > p { margin: 0 0 22px; font-size: 15px; letter-spacing: .02em; color: var(--h-silt); }
+.h-page .h-hero-partners ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; }
+.h-page .h-hero-partners li { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.h-page .h-avatars { display: flex; margin-bottom: 10px; }
+.h-page .h-avatars img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--ai-bg); background: var(--h-panel); }
+.h-page .h-avatars img + img { margin-left: -14px; }
+.h-page .h-hero-partners a { max-width: 30ch; font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--ai-text); text-decoration: none; transition: color .2s; }
+.h-page .h-hero-partners a:hover { color: var(--ai-accent); }
+.h-page .h-people { font-size: 14px; line-height: 1.4; color: var(--h-silt); }
+
+/* Use cases: alternating rows; the copy column is narrow on purpose. */
+.h-page .h-cases { padding-top: 72px; }
+.h-page .h-case { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 6vw; align-items: center; padding: 72px 0; border-top: 1px solid var(--h-line); }
+.h-page .h-case.is-flipped .h-case-copy { order: 2; }
+.h-page .h-case-copy h2 { font-size: clamp(28px, 2.5vw, 38px); margin-bottom: 22px; }
+.h-page .h-case-copy > p { max-width: 46ch; color: #bcccc8; font-size: clamp(19px, 1.55vw, 22px); line-height: 1.5; }
+.h-page .h-case-copy ul { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 10px; }
+.h-page .h-case-copy li { display: flex; gap: 12px; align-items: baseline; color: #bcccc8; font-size: clamp(19px, 1.55vw, 22px); line-height: 1.5; }
+.h-page .h-case-copy li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--ai-accent); flex-shrink: 0; transform: translateY(-1px); }
+.h-page .h-case-visual { min-width: 0; }
+
+.h-page .h-field { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .62fr); align-items: end; margin: 0; }
+.h-page .h-field > figcaption { grid-column: 1 / -1; }
+.h-page .h-field-photo { position: relative; }
+.h-page .h-field-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 58%; border-radius: 18px; display: block; }
+.h-page .h-phone-chip { position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: #0c2224d9; color: #e9f2ef; font-size: 14px; font-weight: 500; backdrop-filter: blur(8px); }
+.h-page .h-phone-chip svg { color: var(--ai-accent); }
+.h-page .h-field-result { margin-left: -16%; margin-bottom: -6%; position: relative; z-index: 1; padding: 8px; border-radius: 16px; background: var(--h-panel); box-shadow: 0 30px 60px #0217186b; }
+.h-page .h-field-result img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 92%; display: block; border-radius: 10px; }
+.h-page .h-field figcaption, .h-page .h-dual figcaption, .h-page .h-demo figcaption { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--h-silt); }
+.h-page .h-field > figcaption { margin-top: 40px; }
+
+.h-page .h-demo { margin: 0; }
+.h-page .h-demo-stage { height: clamp(510px, 41vw, 570px); overflow: hidden; container-type: inline-size; }
+/* The canvas gets the space left after the actual results, including wrapped mobile rows. */
+.h-page .h-demo-stage > .ai-paper-visual {
+  inset: 60px 5% 18px; display: grid; grid-template-rows: minmax(0, 1fr) auto;
+  gap: 14px; border-radius: 0;
+}
+.h-page .h-demo-stage canvas { min-width: 0; min-height: 0; }
+.h-page .h-demo-stage .ai-count-readout, .h-page .h-demo-stage .ai-daphnia-readout { position: static; }
+.h-page .h-demo-stage .ai-count-readout { justify-content: center; gap: 10%; }
+.h-page .ai-parasite-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 14px; }
+.h-page .ai-parasite-counts > div { display: flex; justify-content: space-between; gap: 4px; padding: 5px 0; font-size: 14px; color: #acd7d6; border-top: 1px solid var(--h-line); }
+.h-page .ai-parasite-counts strong { color: #8bf4f2; font-weight: 500; font-variant-numeric: tabular-nums; }
+.h-page .ai-parasite-counts .is-review strong { color: #efbe72; }
+@container (max-width: 420px) {
+  .h-page .ai-parasite-counts { column-gap: 10px; }
+  .h-page .ai-parasite-counts > div { flex-direction: column; gap: 0; }
+  .h-page .h-demo-stage .ai-daphnia-values > div { flex-direction: row; gap: 2px; padding: 5px 3px; line-height: 1.25; }
+  .h-page .h-demo-stage .ai-daphnia-values strong { font-size: 13px; }
+  .h-page .h-demo-stage .ai-count-readout { gap: 16px; }
+}
+@container (max-width: 315px) {
+  .h-page .h-demo-stage .ai-daphnia-values > div { flex-direction: column; padding: 3px; }
+}
+.h-page .h-demo-flag { position: absolute; left: 20px; top: 18px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid #cfe38a55; background: #0f2a2bcc; color: var(--h-chloro); font-size: 14px; }
+.h-page .h-demo-flag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--h-chloro); }
+.h-page .h-demo-tabs { display: inline-flex; gap: 4px; margin-top: 16px; padding: 4px; border-radius: 999px; background: var(--h-panel); }
+.h-page .h-demo-tabs button { border: 0; border-radius: 999px; padding: 8px 18px; background: transparent; color: #b9cdc9; font-size: 15px; transition: background .2s, color .2s; }
+.h-page .h-demo-tabs button[aria-pressed='true'] { background: #86d9cf26; color: var(--ai-text); }
+.h-page .h-demo-tabs button:hover { color: var(--ai-text); }
+.h-page .h-demo figcaption span { display: block; color: #7f9894; font-size: 14px; margin-top: 4px; }
+
+.h-page .h-dual { margin: 0; }
+.h-page .h-dual-main { position: relative; aspect-ratio: 2070 / 1440; border-radius: 18px; overflow: hidden; background: #050909; box-shadow: 0 30px 60px #0217186b; }
+.h-page .h-dual-main > video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.h-page .h-faq .h-title { margin-bottom: 56px; }
+
+/* Two cameras, labelled on the product rendering. Coordinates follow the SVG viewBox (1600 x 900). */
+.h-page .h-cams > .h-title { margin: 0 0 40px; }
+.h-page .h-cam :is(h3, dt, dd) { overflow-wrap: anywhere; min-width: 0; }
+.h-page .h-cams-figure { position: relative; aspect-ratio: 16 / 9; margin: 0; }
+.h-page .h-cams-stage { position: relative; }
+.h-page .h-cams-stage img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 22px 20px #0004); }
+.h-page .h-cams-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.h-page .h-cams-axis { stroke: var(--h-chloro); stroke-width: 2.5; stroke-dasharray: 10 9; }
+.h-page .h-cams-leader { fill: none; stroke: #e9f2efb3; stroke-width: 1.6; }
+.h-page .h-cams-dot { fill: var(--h-chloro); }
+.h-page .h-cam { position: absolute; width: 25.6%; padding: 16px 18px 10px; isolation: isolate; }
+.h-page .h-cam, .h-page .h-form {
+  --g-refl: .62;
+  --g-edge: .49;
+  --g-glint: .42;
+}
+.h-page .h-cam.is-overview { left: 71.9%; top: 6%; }
+.h-page .h-cam.is-closeup { left: 2.5%; top: 58%; }
+.h-page .h-cam h3 { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: start; gap: 10px; margin: 0 0 12px; font-size: 19px; line-height: 1.28; }
+.h-page .h-cam h3 > span[aria-hidden] { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #86d9cf26; color: var(--ai-accent); font-size: 14px; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.h-page .h-cam dl { margin: 0; }
+.h-page .h-cam dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0; border-top: 1px solid var(--h-line); font-size: 15px; }
+.h-page .h-cam dt { color: var(--h-silt); }
+.h-page .h-cam dd { margin: 0; color: var(--ai-text); font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+.h-page .h-cams-figure figcaption { position: absolute; right: 2.5%; bottom: 4%; max-width: 23%; text-align: right; font-size: clamp(12px, 1.15vw, 14px); line-height: 1.35; color: var(--h-silt); }
+
+/* Pilot program */
+.h-page .h-pilot { padding-block: clamp(52px, 6vw, 88px); margin: 0 max(2.5vw, calc((100vw - 1440px) / 2)); border-radius: 28px; background: #13302f99; }
+.h-page .h-pilot-copy { display: grid; grid-template-columns: 1fr 1.25fr; align-items: center; gap: 4vw; margin-bottom: clamp(28px, 3vw, 44px); }
+.h-page .h-pilot h2 { max-width: 17ch; text-wrap: balance; }
+.h-page .h-pilot-intro { color: #c8d8d4; font-size: clamp(17px, 1.4vw, 20px); max-width: 60ch; }
+.h-page .h-form { position: relative; isolation: isolate; display: grid; gap: 24px; padding: clamp(24px, 3vw, 44px); }
+.h-page .h-purpose { display: grid; gap: 12px; min-width: 0; }
+.h-page .h-purpose label { font-weight: 500; font-size: 18px; }
+.h-page .h-form-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 24px; align-items: end; }
+.h-page .h-form-fields label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
+.h-page .h-form-fields label > span { font-size: 15px; color: #c0d1cd; line-height: 1.4; text-wrap: pretty; }
+.h-page .h-form-actions { display: flex; justify-content: space-between; gap: 20px; align-items: center; border-top: 1px solid var(--h-line); padding-top: 24px; }
+.h-page .h-form-actions .ai-button { min-width: 28%; }
+.h-page .h-form input { width: 100%; padding: 13px 14px; border-radius: 10px; border: 1px solid #cfe9e42e; min-width: 0; background: #061d20a6; box-shadow: inset 0 1px 3px #0002; color: var(--ai-text); font: 16px var(--h-sans); transition: border-color .2s; }
+.h-page .h-form input::placeholder { color: #95afaa; text-overflow: ellipsis; }
+.h-page .h-form input:focus { outline: none; border-color: var(--ai-accent); }
+.h-page .h-form input:user-invalid { border-color: #e6a77f; }
+.h-page .h-form-status:empty { display: none; }
+.h-page .h-form-status { min-height: 1.5em; font-size: 15px; color: var(--ai-accent); }
+
+/* Workflow shortcuts */
+.h-page .h-banners { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.h-page .h-banner { min-height: 50px; padding: 10px; background: #10292bcc; border: 1px solid #86d9cf50; transition: border-color .2s, background .2s; cursor: pointer; color: inherit; font: inherit; font-size: 16px; font-weight: 500; line-height: 1.25; }
+.h-page .h-banner:hover { border-color: #86d9cf88; }
+.h-page .h-banner:focus-visible { outline: 2px solid var(--ai-accent); outline-offset: 3px; }
+.h-page .h-banner[aria-pressed="true"] { color: var(--ai-accent); border-color: var(--ai-accent); background: #86d9cf1a; }
+@media (max-width: 960px) {
+  .h-page .h-pilot-copy { grid-template-columns: 1fr; gap: 16px; }
+  .h-page .h-pilot h2, .h-page .h-pilot-intro { max-width: none; }
+  .h-page .h-banners, .h-page .h-form-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* FAQ: two-column list */
+.h-page .h-faq { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.6fr); gap: 5vw; }
+.h-page .h-faq .h-title { margin-bottom: 0; }
+.h-page .h-faq-list { margin: 0; }
+.h-page .h-faq-list > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 28px; padding: 22px 0; border-top: 1px solid var(--h-line); }
+.h-page .h-faq-list dt { font-size: 19px; font-weight: 600; color: var(--ai-text); }
+.h-page .h-faq-list dd { margin: 0; color: #b5c7c3; font-size: 17px; line-height: 1.7; }
+
+.h-page .ai-footer { grid-template-columns: auto 1fr auto auto; background: #081b1c; font-family: var(--h-sans); }
+.h-page .ai-footer > a[href^='mailto'] { color: #a9bfbb; font-size: 15px; }
+.h-page .ai-footer small { font-family: var(--h-sans); }
+
+@media (max-width: 1100px) {
+  .h-page .h-hero { padding-top: 64px; }
+  .h-page .h-case, .h-page .h-faq { grid-template-columns: 1fr; }
+  .h-page .h-hero-partners ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .h-page .h-case.is-flipped .h-case-copy { order: 0; }
+  .h-page .h-faq .h-title { margin-bottom: 24px; }
+}
+@media (max-width: 650px) {
+  .h-page .h-hero h1 { font-size: clamp(36px, 10.5vw, 50px); font-stretch: 112%; }
+  .h-page .h-scenes { height: 640px; }
+  .h-page .h-hero-partners ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; }
+  .h-page .h-hero-partners a { font-size: 15px; }
+  .h-page .h-avatars img { width: 38px; height: 38px; }
+  .h-page .h-avatars img + img { margin-left: -12px; }
+  .h-page .h-case { padding: 48px 0; }
+  .h-page .h-field { grid-template-columns: minmax(0, 1fr) minmax(0, .55fr); }
+  .h-page .h-field-result { margin-left: -14%; margin-bottom: -8%; }
+  .h-page .h-pilot { margin: 0; padding: 44px 16px; }
+  .h-page .h-form { padding: 18px 14px; gap: 18px; }
+  .h-page .h-form-fields { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .h-page .h-banners { gap: 8px; }
+  .h-page .h-banner { padding: 8px 4px; font-size: 15px; }
+  .h-page .h-form-actions { flex-direction: column-reverse; padding-top: 18px; }
+  .h-page .h-form-actions .ai-button { width: 100%; }
+  .h-page .h-form-actions .h-link { font-size: 14px; text-align: center; }
+  .h-page .h-faq-list > div { grid-template-columns: 1fr; gap: 8px; }
+  .h-page .ai-footer { grid-template-columns: 1fr; }
+}
+.h-page .h-cases { padding-bottom: 24px; }
+
+/* Below 1100px the camera panels sit beneath the rendering. */
+@media (max-width: 1100px) {
+  .h-page .h-cams-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; aspect-ratio: auto; }
+  .h-page .h-cams-figure { grid-column: 1 / -1; min-width: 0; }
+  .h-page .h-cams-leader { display: none; }
+  .h-page .h-cams-stage .h-cam { position: relative; inset: auto; width: auto; }
+}
+@media (max-width: 600px) {
+  .h-page .h-cams-stage { grid-template-columns: 1fr; }
+}
+
+/* Hero stage on phones: device first, phone below it, overlapping the base. */
+@media (max-width: 700px) {
+  .h-page .h-hero-stage { grid-template-columns: 1fr; margin-top: 40px; }
+  .h-page .h-hero-device img { max-width: 82%; margin: 0 auto; }
+  .h-page .h-hero-phone { margin: -12% 0 0 auto; width: 76%; }
+  .h-page .h-hero-phone figcaption { text-align: center; padding-left: 0; }
+}
+
+/* Readable type scale, modelled on lumafield.com: nav and UI at 16px, body at 17px, section intros up to 22px. */
+.h-page .ai-nav { font-size: 16px; }
+.h-page .ai-nav-cta { font-size: 15px; }
+.h-page .ai-footer > span, .h-page .ai-footer > a:last-of-type { font-size: 15px; }
+
+/* Corner system (Siyi, 2026-12-09, "B, machined"): small, consistent radii instead of pills.
+   6px for buttons, inputs, chips and images; 10px for panels. Circles stay only where the thing is round
+   (avatars, bullet dots, step numbers), and the laptop and phone keep their device corners. */
+.h-page { --r-control: 6px; --r-panel: 10px; --r-media: 6px; }
+.h-page .ai-nav-cta, .h-page .ai-button, .h-page .h-waitlist input, .h-page .h-waitlist-done, .h-page .h-form input, .h-page .h-phone-chip, .h-page .h-demo-flag { border-radius: var(--r-control); }
+.h-page .ai-header, .h-page .h-waitlist, .h-page .h-form, .h-page .h-banner, .h-page .h-cam, .h-page .h-field-result, .h-page .ai-particle-stage, .h-page .ai-paper-visual, .h-page .h-pilot { border-radius: var(--r-panel); }
+.h-page .h-waitlist { padding: 4px; }
+.h-page .h-field-photo img, .h-page .h-field-result img, .h-page .h-dual-main { border-radius: var(--r-media); }
+.h-page .h-demo-tabs { border-radius: 0; padding: 0; gap: 22px; background: none; border-bottom: 1px solid #cfe9e42e; }
+.h-page .h-demo-tabs button { border-radius: 0; padding: 10px 2px; min-height: 44px; cursor: pointer; margin-bottom: -1px; background: none; border-bottom: 2px solid transparent; }
+.h-page .h-demo-tabs button[aria-pressed="true"] { background: none; color: var(--ai-text); border-bottom-color: var(--ai-accent); }
+@media (max-width: 900px) { .h-page .ai-nav { border-radius: var(--r-panel); } }
+/* No outline on the navigation bar (Siyi, 2026-12-09). */
+.h-page .ai-header { border-color: transparent; }
+/* Apple-style glass navigation bar (Siyi, 2026-12-09): very translucent, strong blur and saturation, a bright top edge and a soft sheen. */
+.h-page .ai-header { background: linear-gradient(180deg, #ffffff17 0%, #ffffff08 100%), #0c222459; backdrop-filter: blur(24px) saturate(1.8) brightness(1.05); -webkit-backdrop-filter: blur(24px) saturate(1.8) brightness(1.05);
+  box-shadow: inset 0 1px 0 #ffffff40, inset 0 -1px 0 #ffffff0f, inset 1px 0 0 #ffffff14, inset -1px 0 0 #ffffff0a, 0 10px 30px #00000033; }
+.h-glass-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* Glass texture. Three finishes, picked with data-glass on <html>: b = liquid lens (default, Siyi 2026-12-09), a = fine rain, c = reeded.
+   In Chromium the scene behind the bar is bent through the matching #h-glass-* filter; other browsers keep the frosted glass. */
+html.glass-refract .h-page .ai-header { backdrop-filter: url(#h-glass-a) blur(1.2px) saturate(1.8) brightness(1.05); }
+html.glass-refract[data-glass="c"] .h-page .ai-header { backdrop-filter: url(#h-glass-c) blur(1px) saturate(1.6) brightness(1.04); }
+/* Rim light per finish. */
+html[data-glass="c"] .h-page .ai-header { background: repeating-linear-gradient(90deg, #ffffff06 0 1px, transparent 1px 7px), linear-gradient(180deg, #ffffff14, #ffffff05), #0c22244d;
+  box-shadow: inset 0 1px 0 #ffffff4d, inset 0 -1px 0 #ffffff14, 0 10px 30px #00000038; }
+/* Specular sheen across the top-left, as on Apple's glass. It sits under the links and buttons. */
+.h-page .ai-header::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(120% 140% at 0% 0%, #ffffff1f 0%, transparent 45%), radial-gradient(80% 120% at 100% 100%, #86d9cf14 0%, transparent 50%); }
+@media (max-width: 900px) { .h-page .ai-nav { background: #0c2224f2; backdrop-filter: blur(24px) saturate(1.8); -webkit-backdrop-filter: blur(24px) saturate(1.8); box-shadow: inset 0 1px 0 #ffffff33; } }
+
+/* Liquid-lens buttons (Siyi, 2026-12-09): the accent reads as a drop of tinted glass. A bright rim along the top,
+   a specular highlight at the upper left, a darker lower edge and a soft coloured glow beneath; it brightens on hover
+   and presses in on click. */
+.h-page .ai-nav-cta, .h-page .ai-button-primary {
+  background: radial-gradient(120% 90% at 28% 0%, #ffffff73 0%, #ffffff00 55%), linear-gradient(180deg, #b2ebe3 0%, #86d9cf 52%, #6fc6bb 100%);
+  color: #072624; border: 0;
+  box-shadow: inset 0 1px 0 #ffffffcc, inset 0 -1px 0 #0b3a3640, inset 0 0 0 1px #ffffff2e, inset 0 -8px 14px #2f8f8526, 0 6px 18px #86d9cf2e, 0 1px 2px #00000033;
+  transition: filter .2s ease, box-shadow .2s ease, transform .12s ease; }
+.h-page .ai-nav-cta:hover, .h-page .ai-button-primary:hover {
+  background: radial-gradient(120% 90% at 28% 0%, #ffffff8c 0%, #ffffff00 58%), linear-gradient(180deg, #bff0e9 0%, #92dfd5 52%, #78cdc2 100%);
+  box-shadow: inset 0 1px 0 #ffffffe6, inset 0 -1px 0 #0b3a3640, inset 0 0 0 1px #ffffff3d, inset 0 -8px 14px #2f8f8526, 0 8px 26px #86d9cf47, 0 1px 2px #00000033; }
+.h-page .ai-nav-cta:active, .h-page .ai-button-primary:active { transform: translateY(1px); filter: brightness(.97);
+  box-shadow: inset 0 1px 0 #ffffff99, inset 0 2px 6px #0b3a3633, inset 0 0 0 1px #ffffff2e, 0 3px 10px #86d9cf26; }
+@media (prefers-reduced-motion: reduce) { .h-page .ai-nav-cta, .h-page .ai-button-primary { transition: none; } }
+
+/* Email field as liquid-lens glass, matching the navigation bar (Siyi, 2026-12-09): no outline; the edge is drawn
+   with light instead. In Chromium the scene behind it bends at the rim through #h-glass-b. Focus brightens the rim
+   in the accent colour, so the field still shows where the cursor is. */
+.h-page .h-waitlist, .h-page .h-waitlist-done {
+  border: 0;
+  background: linear-gradient(180deg, #ffffff12 0%, #ffffff03 60%, #ffffff0a 100%), #0c222475;
+  backdrop-filter: blur(5.8px) saturate(2.2) brightness(1.06); -webkit-backdrop-filter: blur(5.8px) saturate(2.2) brightness(1.06);
+  box-shadow: inset 0 1px 0 #ffffff61, inset 0 -1px 0 #ffffff1b, inset 1px 0 0 #ffffff27, inset -1px 0 0 #ffffff14, inset 0 0 27px #ffffff14, 0 12px 32px #00000040;
+  transition: box-shadow .2s ease; }
+html.glass-refract .h-page .h-waitlist, html.glass-refract .h-page .h-waitlist-done { backdrop-filter: url(#h-glass-b) blur(5.8px) saturate(2.2) brightness(1.06); }
+.h-page .h-waitlist:focus-within {
+  box-shadow: inset 0 1px 0 #ffffff80, inset 0 -1px 0 #86d9cf59, inset 1px 0 0 #86d9cf4d, inset -1px 0 0 #86d9cf4d, inset 0 0 0 1px #86d9cf66, inset 0 0 27px #86d9cf1f, 0 12px 32px #00000040, 0 0 0 4px #86d9cf26; }
+@media (prefers-reduced-motion: reduce) { .h-page .h-waitlist { transition: none; } }
+
+/* Three CTA finishes for review (Siyi, 2026-12-09), picked with ?cta=a|b|c (data-cta on <html>).
+   Shared: capsule shape, medium weight with slightly tight tracking, quick spring on press, no gradient glow.
+   The email field becomes a capsule too, so the button sits concentric inside it. */
+html[data-cta] .h-page .ai-nav-cta, html[data-cta] .h-page .ai-button-primary {
+  border: 0; border-radius: 999px; font-weight: 500; letter-spacing: -.01em; filter: none;
+  transition: background-color .2s ease, background .2s ease, box-shadow .2s ease, color .2s ease, transform .18s cubic-bezier(.2, .8, .2, 1); }
+html[data-cta] .h-page .ai-nav-cta:active, html[data-cta] .h-page .ai-button-primary:active { transform: scale(.97); filter: none; }
+html[data-cta] .h-page .h-waitlist { border-radius: 999px; padding: 5px; }
+html[data-cta] .h-page .h-waitlist input { border-radius: 999px; padding-left: 22px; }
+@media (max-width: 560px) { html[data-cta] .h-page .h-waitlist { border-radius: 26px; } }
+
+/* B · Solid: one flat fill of the accent, no shadow, no highlight. The apple.com approach: the colour does all the
+   work, so it has to be exact. Hover lifts the tone, press deepens it. */
+html[data-cta="b"] .h-page .ai-nav-cta, html[data-cta="b"] .h-page .ai-button-primary { color: #062321; background: #86d9cf; box-shadow: none; }
+html[data-cta="b"] .h-page .ai-nav-cta:hover, html[data-cta="b"] .h-page .ai-button-primary:hover { background: #9fe3da; box-shadow: none; }
+html[data-cta="b"] .h-page .ai-nav-cta:active, html[data-cta="b"] .h-page .ai-button-primary:active { background: #74cbc0; }
+
+/* Real glass for the navigation bar and the email field (Siyi, 2026-12-09: "更像一块真的玻璃").
+   What makes glass read as glass: a thin tint so the scene stays visible; a slab with thickness, so the top edge
+   catches a hard highlight while the bottom edge glows with light travelling through it; a faint dark line just
+   inside the rim; one diagonal reflection band across the face; colour fringing where the rim bends the light
+   (in the #h-glass-b filter); and a short contact shadow plus a soft long one. */
+.h-page .ai-header, .h-page .h-waitlist, .h-page .h-waitlist-done {
+  background:
+    linear-gradient(112deg, #ffffff00 18%, #ffffff17 30%, #ffffff06 37%, #ffffff00 44%, #ffffff00 70%, #ffffff0d 76%, #ffffff00 82%),
+    linear-gradient(180deg, #ffffff1c 0%, #ffffff05 22%, #ffffff00 60%, #ffffff0a 100%),
+    #0c222447;
+  box-shadow:
+    inset 0 1px 0 #ffffffc2, inset 0 2px 0 #ffffff1f,
+    inset 0 -1px 0 #ffffff40, inset 0 -10px 14px -10px #cfeee938,
+    inset 1px 0 0 #ffffff47, inset -1px 0 0 #ffffff2e,
+    inset 0 0 0 2px #0000000f, inset 0 0 22px #ffffff0f,
+    0 1px 1px #00000040, 0 18px 40px -12px #00000073; }
+.h-page .ai-header { backdrop-filter: blur(4px) saturate(2) brightness(1.08); -webkit-backdrop-filter: blur(4px) saturate(2) brightness(1.08); }
+.h-page .h-waitlist, .h-page .h-waitlist-done { backdrop-filter: blur(3px) saturate(2) brightness(1.08); -webkit-backdrop-filter: blur(3px) saturate(2) brightness(1.08); }
+html.glass-refract .h-page .ai-header { backdrop-filter: url(#h-glass-b) blur(4px) saturate(2) brightness(1.08); }
+html.glass-refract .h-page .h-waitlist, html.glass-refract .h-page .h-waitlist-done { backdrop-filter: url(#h-glass-b) blur(3px) saturate(2) brightness(1.08); }
+.h-page .ai-header::after { content: none; }
+.h-page .h-waitlist:focus-within {
+  box-shadow:
+    inset 0 1px 0 #ffffffd9, inset 0 2px 0 #ffffff26,
+    inset 0 -1px 0 #86d9cf80, inset 0 -10px 14px -10px #86d9cf4d,
+    inset 1px 0 0 #86d9cf73, inset -1px 0 0 #86d9cf59,
+    inset 0 0 0 2px #0000000f, inset 0 0 22px #86d9cf1a,
+    0 1px 1px #00000040, 0 18px 40px -12px #00000073, 0 0 0 4px #86d9cf26; }
+@media (max-width: 900px) { .h-page .ai-nav { background: #0c2224f2; } }
+
+/* Glass edges (Siyi, 2026-12-09: the bottom and sides did not read as glass). A real slab shows its rim as a
+   bevel: a 1.5px edge whose brightness changes around the shape (brightest where it faces the light at the top and
+   where light exits at the bottom corners, dim along the middle of the long sides), and just inside it a few pixels
+   of light refracted through the thickness on the bottom and sides. */
+.h-page .h-waitlist, .h-page .h-waitlist-done { position: relative; }
+.h-page .h-form::before, .h-page .h-cam::before, .h-page .ai-header::before, .h-page .h-waitlist::before, .h-page .h-waitlist-done::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; padding: 1.5px;
+  background:
+    linear-gradient(90deg, #ffffff59 0%, #ffffff00 6%, #ffffff00 94%, #ffffff4d 100%),
+    linear-gradient(180deg, #ffffffb8 0%, #ffffff26 25%, #ffffff08 50%, #ffffff1c 80%, #ffffff6b 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 1; mix-blend-mode: normal; }
+.h-page .ai-header, .h-page .h-waitlist, .h-page .h-waitlist-done {
+  box-shadow:
+    inset 0 2px 0 #ffffff24,
+    inset 0 -9px 10px -8px #e4fbf766, inset 0 -3px 3px -2px #ffffff2e,
+    inset 9px 0 10px -8px #e4fbf747, inset -9px 0 10px -8px #e4fbf747,
+    inset 0 0 0 2.5px #0000001a, inset 0 0 22px #ffffff0f,
+    0 1px 1px #00000040, 0 18px 40px -12px #00000073; }
+.h-page .h-waitlist:focus-within {
+  box-shadow:
+    inset 0 2px 0 #ffffff2e,
+    inset 0 -9px 10px -8px #86d9cf80, inset 0 -3px 3px -2px #ffffff33,
+    inset 9px 0 10px -8px #86d9cf59, inset -9px 0 10px -8px #86d9cf59,
+    inset 0 0 0 2.5px #0000001a, inset 0 0 22px #86d9cf1a,
+    0 1px 1px #00000040, 0 18px 40px -12px #00000073, 0 0 0 4px #86d9cf26; }
+.h-page .h-waitlist:focus-within::before { background:
+    linear-gradient(90deg, #b9efe7cc 0%, #86d9cf00 9%, #86d9cf00 91%, #b9efe7b3 100%),
+    linear-gradient(180deg, #ffffffe6 0%, #86d9cf59 30%, #86d9cf2e 55%, #86d9cf66 85%, #b9efe7cc 100%); }
+
+/* No outline at all (Siyi, 2026-12-09: the rim still read as a border). Real glass has no line round its edge: you
+   see it from refraction (the lens filter), soft light gathered inside the thickness, and a short specular glint
+   only where the light source hits, here the top-left corner, with a weaker one where it exits at the bottom right. */
+.h-page .h-form::before, .h-page .h-cam::before, .h-page .ai-header::before, .h-page .h-waitlist::before, .h-page .h-waitlist-done::before,
+.h-page .h-waitlist:focus-within::before {
+  padding: 1px;
+  background:
+    radial-gradient(220px 34px at 0% 0%, #ffffffd9 0%, #ffffff00 70%),
+    radial-gradient(34px 60px at 0% 0%, #ffffffa6 0%, #ffffff00 75%),
+    radial-gradient(200px 30px at 100% 100%, #ffffff80 0%, #ffffff00 70%),
+    radial-gradient(30px 50px at 100% 100%, #ffffff66 0%, #ffffff00 75%); }
+.h-page .ai-header, .h-page .h-waitlist, .h-page .h-waitlist-done {
+  box-shadow:
+    inset 0 12px 16px -14px #ffffff40,
+    inset 0 -16px 20px -16px #e4fbf74d,
+    inset 16px 0 20px -16px #e4fbf72e, inset -16px 0 20px -16px #e4fbf72e,
+    inset 0 0 30px #ffffff0a,
+    0 1px 2px #00000033, 0 18px 40px -12px #00000066; }
+.h-page .h-waitlist:focus-within {
+  box-shadow:
+    inset 0 12px 16px -14px #ffffff4d,
+    inset 0 -16px 20px -16px #86d9cf73,
+    inset 16px 0 20px -16px #86d9cf4d, inset -16px 0 20px -16px #86d9cf4d,
+    inset 0 0 30px #86d9cf14,
+    0 1px 2px #00000033, 0 18px 40px -12px #00000066, 0 0 0 4px #86d9cf1f; }
+
+/* Email field back to the navigation bar's corner (Siyi, 2026-12-09): 10px panel, and the button inside it follows
+   the same curve (10px minus the 5px gap), so both CTAs use 6px corners. */
+html[data-cta] .h-page .h-waitlist, html[data-cta] .h-page .h-waitlist-done { border-radius: var(--r-panel); }
+html[data-cta] .h-page .h-waitlist input { border-radius: var(--r-control); padding-left: 18px; }
+html[data-cta] .h-page .ai-nav-cta, html[data-cta] .h-page .ai-button-primary { border-radius: var(--r-control); }
+@media (max-width: 560px) { html[data-cta] .h-page .h-waitlist { border-radius: var(--r-panel); } }
+
+/* Final CTA (Siyi, 2026-12-09): flat light accent with dark text, as in Siyi's reference. One solid fill,
+   no shadow or glass; hover lifts the tone, press deepens it. Dark #062321 on #86d9cf is about 10:1. */
+html[data-cta="b"] .h-page .ai-nav-cta, html[data-cta="b"] .h-page .ai-button-primary { color: #062321; background: #86d9cf; box-shadow: none; text-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html[data-cta="b"] .h-page .ai-nav-cta:hover, html[data-cta="b"] .h-page .ai-button-primary:hover { background: #9fe3da; box-shadow: none; }
+html[data-cta="b"] .h-page .ai-nav-cta:active, html[data-cta="b"] .h-page .ai-button-primary:active { background: #74cbc0; box-shadow: none; }
+
+/* Slightly softer glass panels (Siyi, 2026-12-09): nav bar and email field 14px; the button inside the field follows
+   the curve (14px minus the 5px gap = 9px), and the nav button matches it. */
+.h-page .ai-header, html[data-cta] .h-page .h-waitlist, html[data-cta] .h-page .h-waitlist-done { border-radius: 14px; }
+@media (max-width: 900px) { .h-page .ai-nav { border-radius: 14px; } }
+@media (max-width: 560px) { html[data-cta] .h-page .h-waitlist { border-radius: 14px; } }
+html[data-cta] .h-page .ai-nav-cta, html[data-cta] .h-page .ai-button-primary, html[data-cta] .h-page .h-waitlist input { border-radius: 9px; }
+
+/* The glass recipe for the nav bar, camera panels and email field, as Siyi tuned it with the sliders on 2026-12-09:
+   45% tint, 4.8px blur, saturate 2.05, brightness .98, reflection 85%, shadow 45%, 14px corners. */
+.h-page .h-form, .h-page .h-cam, .h-page .ai-header, .h-page .h-waitlist, .h-page .h-waitlist-done {
+  background:
+    linear-gradient(112deg, #ffffff00 18%, rgb(255 255 255 / calc(.09 * var(--g-refl, .85))) 30%, rgb(255 255 255 / calc(.024 * var(--g-refl, .85))) 37%, #ffffff00 44%, #ffffff00 70%, rgb(255 255 255 / calc(.05 * var(--g-refl, .85))) 76%, #ffffff00 82%),
+    linear-gradient(180deg, #ffffff1c 0%, #ffffff05 22%, #ffffff00 60%, #ffffff0a 100%),
+    rgb(12 34 36 / var(--g-tint, .45));
+  box-shadow:
+    inset 0 12px 16px -14px rgb(255 255 255 / calc(.25 * var(--g-edge, 1))),
+    inset 0 -16px 20px -16px rgb(228 251 247 / calc(.3 * var(--g-edge, 1))),
+    inset 16px 0 20px -16px rgb(228 251 247 / calc(.18 * var(--g-edge, 1))), inset -16px 0 20px -16px rgb(228 251 247 / calc(.18 * var(--g-edge, 1))),
+    inset 0 0 30px #ffffff0a,
+    0 1px 2px #00000033, 0 18px 40px -12px rgb(0 0 0 / var(--g-shadow, .45)); }
+.h-page .h-form, .h-page .h-cam, .h-page .ai-header, .h-page .h-waitlist, .h-page .h-waitlist-done {
+  backdrop-filter: blur(var(--g-blur, 4.8px)) saturate(var(--g-sat, 2.05)) brightness(var(--g-bright, .98));
+  -webkit-backdrop-filter: blur(var(--g-blur, 4.8px)) saturate(var(--g-sat, 2.05)) brightness(var(--g-bright, .98)); }
+html.glass-refract .h-page .ai-header, html.glass-refract .h-page .h-waitlist, html.glass-refract .h-page .h-waitlist-done {
+  backdrop-filter: url(#h-glass-b) blur(var(--g-blur, 4.8px)) saturate(var(--g-sat, 2.05)) brightness(var(--g-bright, .98)); }
+.h-page .h-form::before, .h-page .h-cam::before, .h-page .ai-header::before, .h-page .h-waitlist::before, .h-page .h-waitlist-done::before { opacity: var(--g-glint, 1); }
+.h-page .h-form, .h-page .h-cam, .h-page .ai-header, html[data-cta] .h-page .h-waitlist, html[data-cta] .h-page .h-waitlist-done { border-radius: var(--g-radius, 14px); }
+@media (max-width: 900px) { .h-page .ai-nav { border-radius: var(--g-radius, 14px); } }
+@media (max-width: 560px) { html[data-cta] .h-page .h-waitlist { border-radius: var(--g-radius, 14px); } }
+html[data-cta] .h-page .ai-nav-cta, html[data-cta] .h-page .ai-button-primary, html[data-cta] .h-page .h-waitlist input { border-radius: max(4px, calc(var(--g-radius, 14px) - 5px)); }
+
+@media (prefers-reduced-motion: reduce) { html[data-cta] .h-page .ai-nav-cta, html[data-cta] .h-page .ai-button-primary { transition: none; } }
+
+/* Less space under the "Developed with" partners strip (Siyi, 2026-12-09). */
+.h-page .h-hero { padding-bottom: 12px; }
+.h-page .h-cases { padding-top: 24px; }
+.h-page .h-cases .h-case:first-child { padding-top: 48px; }
+
+/* Algae gallery under the glacier photo in the field use case (Siyi, 2026-12-09). */
+.h-page .h-field-gallery { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.h-page .h-field-gallery li { aspect-ratio: 1; overflow: hidden; border-radius: var(--r-media, 6px); background: #e9eef0; }
+.h-page .h-field-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* A: the algae sit under the bullets in the copy column, filling the space beside the photo. */
+.h-page .h-case.is-field-a .h-field-gallery { margin-top: 36px; max-width: 440px; gap: 6px; }
+@media (max-width: 900px) {
+  .h-page .h-case.is-field-a .h-field-gallery { max-width: none; }
+}
+.h-page .h-case-copy .h-field-gallery li { display: block; }
+.h-page .h-case-copy .h-field-gallery li::before { content: none; }
+
+/* Pilot panel on wide screens (Siyi, 2026-12-09): the panel stops at 1440px, but .ai-section's side padding kept
+   growing with the window, squeezing the form to a sliver. Pad relative to the panel instead. */
+@media (min-width: 651px) { .h-page .h-pilot { padding-inline: clamp(24px, 5.5vw, 80px); } }
+
+/* Hero subtitle is one line now, not bullets (Siyi, 2026-12-09). */
+.h-page p.h-lede { display: block; text-align: center; text-wrap: balance; }

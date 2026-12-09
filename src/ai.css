@@ -820,23 +820,22 @@
 .ai-page .ai-daphnia-values .is-dead { background: #622b302b; border-color: #93494d77; }
 .ai-page .ai-daphnia-values .is-dead strong, .ai-page .ai-daphnia-values .is-dead span { color: #d7948e; }
 
-/* Fish wet-mount classification: five class counts and a review queue. */
-.ai-page .ai-parasite-readout { position: absolute; bottom: 17px; left: 8%; right: 8%; pointer-events: none; }
-.ai-page .ai-parasite-counts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px 8px; }
-.ai-page .ai-parasite-counts > div { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 7px 8px; border: 1px solid #0abfbc25; border-radius: 5px; background: #0abfbc08; }
-.ai-page .ai-parasite-counts span { font-size: 14px; color: #b8dedc; }
-.ai-page .ai-parasite-counts strong { font-size: 17px; line-height: 1; font-weight: 500; color: #69d9d7; font-variant-numeric: tabular-nums; }
-.ai-page .ai-parasite-counts .is-review { border-color: #efbe723d; }
-.ai-page .ai-parasite-counts .is-review span, .ai-page .ai-parasite-counts .is-review strong { color: #efbe72; }
-.ai-page .ai-parasite-visual.ai-paper-compact, .ai-page .ai-preview-sample .ai-parasite-visual { height: 440px; }
-.ai-page .ai-preview-sample > .ai-parasite-visual { position: relative; inset: auto; display: block; margin-bottom: 24px; }
-.ai-page .ai-preview-sample .ai-parasite-readout { display: block; }
+/* Keep the elapsed-time overlay attached to the microscopy field. */
+.ai-page .ai-particle-mode-1 { display: flex; flex-direction: column; }
+.ai-page .ai-particle-mode-1 .ai-floating-prompt { position: relative; order: -1; top: auto; margin-top: 26px; }
+.ai-page .ai-amoeba-visual { flex: 1; min-height: 0; display: grid; align-items: center; padding: 20px 6%; }
+.ai-page .ai-amoeba-visual figure { margin: 0; width: min(100%, 395px); justify-self: center; }
+.ai-page .ai-amoeba-field { position: relative; aspect-ratio: 329 / 307; overflow: hidden; border: 1px solid #0abfbc66; background: transparent; }
+.ai-page .ai-amoeba-field::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#a5eeeb, #a5eeeb) left top, linear-gradient(#a5eeeb, #a5eeeb) right top, linear-gradient(#a5eeeb, #a5eeeb) left bottom, linear-gradient(#a5eeeb, #a5eeeb) right bottom; background-size: 9px 1px; background-repeat: no-repeat; }
+.ai-page .ai-amoeba-field::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#a5eeeb, #a5eeeb) left top, linear-gradient(#a5eeeb, #a5eeeb) right top, linear-gradient(#a5eeeb, #a5eeeb) left bottom, linear-gradient(#a5eeeb, #a5eeeb) right bottom; background-size: 1px 9px; background-repeat: no-repeat; }
+.ai-page .ai-amoeba-field canvas,
+.ai-page .ai-amoeba-field img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ai-page .ai-amoeba-clock { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 4px 9px; border-radius: 4px; background: #092022da; color: #e7fbf9; font: 500 14px/1.5 'DM Sans', sans-serif; font-variant-numeric: tabular-nums; }
+.ai-page .ai-amoeba-clock svg { color: #9ffbf2; }
+.ai-page .ai-amoeba-visual figcaption { min-height: 1.5em; margin-top: 16px; color: #9ae8e4; text-align: center; font-size: clamp(18px, 2vw, 24px); font-weight: 500; line-height: 1.5; }
+.ai-page .ai-amoeba-compact { position: relative; padding: 12px; }
 @media (max-width: 600px) {
-  .ai-page .ai-particle-mode-1 .ai-floating-prompt { padding: 18px; }
-  .ai-page .ai-particle-mode-1 .ai-floating-prompt p { font-size: 14px; }
-  .ai-page .ai-parasite-readout { left: 6%; right: 6%; }
-  .ai-page .ai-parasite-counts > div { padding: 7px 6px; }
-  .ai-page .ai-parasite-counts span { font-size: 14px; }
+  .ai-page .ai-particle-mode-1 .ai-floating-prompt { margin-top: 22px; padding: 18px; }
 }
 
 /* Three deliberate headline lines, sized to the text column on every screen. */
@@ -963,8 +962,6 @@
 .ai-page .ai-trust-points p,
 .ai-page .ai-faq details p,
 .ai-page .ai-connected .ai-connected-copy > p { font-size: 16px; }
-.ai-page .ai-parasite-counts > div { flex-wrap: wrap; }
-.ai-page .ai-parasite-counts span { overflow-wrap: anywhere; }
 .ai-page .ai-loop-feedback { flex-wrap: wrap; }
 .ai-page .ai-preview-actions { flex-wrap: wrap; }
 .ai-page .ai-daphnia-values > div { flex-wrap: wrap; }
@@ -973,11 +970,8 @@
   .ai-page .ai-builder-controls textarea,
   .ai-page .ai-builder-controls select { font-size: 16px; }
   .ai-page .ai-daphnia-values > div { flex-direction: column; gap: 4px; }
-  .ai-page .ai-parasite-counts > div { flex-direction: column; align-items: flex-start; gap: 4px; }
   .ai-page .ai-daphnia-visual.ai-paper-compact,
   .ai-page .ai-preview-sample .ai-daphnia-visual { height: 470px; }
-  .ai-page .ai-parasite-visual.ai-paper-compact,
-  .ai-page .ai-preview-sample .ai-parasite-visual { height: 480px; }
 }
 
 /* Light workflow workspace against the dark site; specimen viewport stays dark. */

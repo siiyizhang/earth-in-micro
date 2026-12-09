@@ -32,3 +32,7 @@ createRoot(document.getElementById('root')!).render(
     </BrowserRouter>
   </HelmetProvider>
 )
+
+if (import.meta.env.DEV) {
+  import('./dev/commentLayer').then((m) => m.mountCommentLayer())
+}
