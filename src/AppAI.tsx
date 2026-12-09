@@ -19,20 +19,41 @@ function External() {
 /** Loads and plays a muted video only once it is near the viewport. */
 function LazyVideo({ src, poster, label, play, className }: { src: string; poster?: string; label: string; play: boolean; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null)
-  const [near, setNear] = useState(false)
+  const [showControls, setShowControls] = useState(false)
+
   useEffect(() => {
     const video = ref.current
     if (!video) return
+    let visible = false
+    let disposed = false
+
+    function syncPlayback() {
+      if (!video) return
+      if (!visible || document.hidden || !play) {
+        video.pause()
+        return
+      }
+      video.muted = true
+      video.play().catch(() => {
+        if (!disposed && visible && !document.hidden && video.paused) setShowControls(true)
+      })
+    }
+
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) setNear(true)
-      if (!entry.isIntersecting) video.pause()
-      else if (play) video.play().catch(() => {})
-    }, { rootMargin: '200px' })
+      visible = entry.isIntersecting
+      syncPlayback()
+    })
     observer.observe(video)
-    return () => observer.disconnect()
-  }, [play, near])
-  useEffect(() => { const video = ref.current; if (video && !play) video.pause() }, [play])
-  return <video ref={ref} className={className} src={near ? src : undefined} poster={poster} muted loop playsInline preload="none" aria-label={label} />
+    document.addEventListener('visibilitychange', syncPlayback)
+    return () => {
+      disposed = true
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', syncPlayback)
+    }
+  }, [play, src])
+
+  return <video ref={ref} className={className} src={src} poster={poster} muted loop playsInline
+    preload="none" controls={!play || showControls} aria-label={label} />
 }
 
 const heroScenes = [
@@ -267,7 +288,7 @@ export default function AppAI() {
   // Cross-page links can arrive before this lazy route has mounted.
   useEffect(() => {
     const id = window.location.hash.slice(1)
-    if (!['faq', 'use-cases', 'waitlist-email', 'pilot', 'cameras'].includes(id)) return
+    if (!['faq', 'use-cases', 'two-magnifications', 'waitlist-email', 'pilot', 'cameras'].includes(id)) return
     const target = document.getElementById(id)
     target?.scrollIntoView({ block: id === 'waitlist-email' ? 'center' : 'start', behavior: 'instant' })
     if (id === 'waitlist-email') target?.focus({ preventScroll: true })

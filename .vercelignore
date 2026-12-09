@@ -38,6 +38,7 @@ public/video/*.mov
 public/video/*.webm
 !public/video/phone\ video\ in.mp4
 !public/video/phone\ video.mp4
+!public/video/double-shot-demo.mp4
 public/images/more_image/moth1.png
 public/images/more_image/moth2.png
 public/images/product/ver4.png
