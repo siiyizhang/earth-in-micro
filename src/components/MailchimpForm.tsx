@@ -9,6 +9,29 @@ interface Props {
   tags: string;
 }
 
+/** Subscribes one address to the Mailchimp audience behind a form action URL (JSONP, as Mailchimp's embed does). */
+export function subscribeMailchimp(actionUrl: string, email: string, tags = ""): Promise<void> {
+  const jsonpUrl =
+    actionUrl.replace("/post?", "/post-json?") +
+    `&EMAIL=${encodeURIComponent(email)}` +
+    (tags ? `&tags=${tags}` : "") +
+    `&c=__mcCallback__`;
+  return new Promise<void>((resolve, reject) => {
+    const cbName = "__mcCallback__";
+    const script = document.createElement("script");
+    (window as unknown as Record<string, unknown>)[cbName] = (data: { result: string; msg?: string }) => {
+      delete (window as unknown as Record<string, unknown>)[cbName];
+      script.remove();
+      // Mailchimp answers "error" for an address already on the list; treat that as signed up.
+      data.result === "success" || /already subscribed/i.test(data.msg || "") ? resolve() : reject(new Error(data.msg || data.result));
+    };
+    script.src = jsonpUrl;
+    script.onerror = () => { script.remove(); reject(new Error("network")); };
+    document.body.appendChild(script);
+    setTimeout(() => reject(new Error("timeout")), 8000);
+  });
+}
+
 export default function MailchimpForm({ dark = true, actionUrl, tags }: Props) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -28,25 +51,7 @@ export default function MailchimpForm({ dark = true, actionUrl, tags }: Props) {
     }
 
     try {
-      const jsonpUrl =
-        actionUrl.replace("/post?", "/post-json?") +
-        `&EMAIL=${encodeURIComponent(email)}` +
-        `&tags=${tags}` +
-        `&c=__mcCallback__`;
-
-      await new Promise<void>((resolve, reject) => {
-        const cbName = "__mcCallback__";
-        const script = document.createElement("script");
-        (window as unknown as Record<string, unknown>)[cbName] = (data: { result: string }) => {
-          delete (window as unknown as Record<string, unknown>)[cbName];
-          document.body.removeChild(script);
-          data.result === "success" ? resolve() : reject(new Error(data.result));
-        };
-        script.src = jsonpUrl;
-        script.onerror = () => { document.body.removeChild(script); reject(); };
-        document.body.appendChild(script);
-        setTimeout(() => reject(new Error("timeout")), 8000);
-      });
+      await subscribeMailchimp(actionUrl, email, tags);
 
       setStatus("success");
     } catch {

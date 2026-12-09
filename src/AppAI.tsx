@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async'
 import { SiteHeader, SiteFooter } from './SiteChrome'
 import AIParticles from './AIParticles'
 import PaperParticles from './PaperParticles'
+import { subscribeMailchimp } from './components/MailchimpForm'
 import CameraPanels from './CameraPanels'
 import './ai.css'
 import './home.css'
@@ -175,6 +176,8 @@ const structuredData = {
 }
 
 /** Hero email capture. Signups go to the Notion feedback database through /api/feedback. */
+const MAILCHIMP_URL = (import.meta.env.VITE_MAILCHIMP_LEISURE_URL as string) || ''
+
 function WaitlistForm() {
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const [email, setEmail] = useState('')
@@ -183,12 +186,9 @@ function WaitlistForm() {
     const address = email.trim()
     setState('sending')
     try {
-      const response = await fetch('/api/feedback', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'Other', message: `Waitlist signup: ${address}`, contact: address, page: window.location.href }),
-      })
-      setState(response.ok ? 'done' : 'error')
+      // Same Mailchimp audience as the earlier waitlist forms (Siyi, 2026-12-09).
+      await subscribeMailchimp(MAILCHIMP_URL, address)
+      setState('done')
     } catch {
       setState('error')
     }
