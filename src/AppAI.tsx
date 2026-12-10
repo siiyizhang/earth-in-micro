@@ -317,7 +317,7 @@ export default function AppAI() {
       <link rel="canonical" href={`${SITE}/`} />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="Ureka" />
-      <meta property="og:title" content="Make microscopy more accessible | Ureka" />
+      <meta property="og:title" content="Portable AI microscope | Aquatic ecology | Aquaculture | Plankton | Ureka" />
       <meta property="og:description" content={PAGE_DESCRIPTION} />
       <meta property="og:url" content={`${SITE}/`} />
       <meta property="og:image" content={SHARE_IMAGE} />
@@ -325,7 +325,7 @@ export default function AppAI() {
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content="The Ureka portable microscope with its camera arm above the sample stage" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Make microscopy more accessible | Ureka" />
+      <meta name="twitter:title" content="Portable AI microscope | Aquatic ecology | Aquaculture | Plankton | Ureka" />
       <meta name="twitter:description" content={PAGE_DESCRIPTION} />
       <meta name="twitter:image" content={SHARE_IMAGE} />
       <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
