@@ -161,7 +161,7 @@ const faqs = [
 
 const SITE = 'https://eurekamicroscope.com'
 const SHARE_IMAGE = `${SITE}/brand/ureka-og-dual-camera.jpg`
-const PAGE_TITLE = 'Portable AI microscope for plankton counting | Ureka'
+const PAGE_TITLE = 'Portable AI microscope | Aquatic ecology | Aquaculture | Plankton | Ureka'
 const PAGE_DESCRIPTION = 'Ureka is a portable AI microscope for aquatic ecology. Identify and count plankton at the sampling site and check every result against its image.'
 
 const structuredData = {
