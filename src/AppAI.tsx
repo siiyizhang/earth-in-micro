@@ -160,7 +160,7 @@ const faqs = [
 ]
 
 const SITE = 'https://eurekamicroscope.com'
-const SHARE_IMAGE = `${SITE}/brand/ureka-og-dual-camera.jpg`
+const SHARE_IMAGE = `${SITE}/brand/ureka-og-river.jpg`
 const PAGE_TITLE = 'Portable AI microscope | Aquatic ecology | Aquaculture | Plankton | Ureka'
 const PAGE_DESCRIPTION = 'Ureka is a portable AI microscope for aquatic ecology. Identify and count plankton at the sampling site and check every result against its image.'
 
@@ -323,7 +323,7 @@ export default function AppAI() {
       <meta property="og:image" content={SHARE_IMAGE} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content="The Ureka portable microscope with its camera arm above the sample stage" />
+      <meta property="og:image:alt" content="The Ureka portable microscope and its phone app showing a live view of plankton, in front of researchers sampling from a raft on a river" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Portable AI microscope | Aquatic ecology | Aquaculture | Plankton | Ureka" />
       <meta name="twitter:description" content={PAGE_DESCRIPTION} />
