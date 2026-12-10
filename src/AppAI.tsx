@@ -340,7 +340,7 @@ export default function AppAI() {
         </a>
         <div className="h-hero-copy">
           <h1>Know your sample, immediately</h1>
-          <p className="h-lede">An AI-powered compact microscope to accelerate discoveries.</p>
+          <p className="h-lede">An AI-powered portable microscope to accelerate discoveries.</p>
           <div className="h-actions">
             <WaitlistForm />
             <a href="#pilot" className="h-link">Share your workflow with us</a>
