@@ -40,8 +40,12 @@ export async function submitFeedback(body) {
     }),
   });
   if (!response.ok) {
-    console.error("Notion feedback write failed", response.status, await response.text());
-    return [502, { error: "Your message could not be sent. Please try again later." }];
+    const detail = await response.text();
+    console.error("Notion feedback write failed", response.status, detail);
+    // Notion's error code (e.g. object_not_found, unauthorized) tells us what to fix.
+    let code = "";
+    try { code = JSON.parse(detail).code || ""; } catch { /* not JSON */ }
+    return [502, { error: "Your message could not be sent. Please try again later.", code }];
   }
   return [200, { ok: true }];
 }
