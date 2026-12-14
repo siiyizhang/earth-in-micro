@@ -196,7 +196,7 @@ const structuredData = {
   ],
 }
 
-/** Hero email capture. Signups go to the Notion feedback database through /api/feedback. */
+/** Hero email capture. Signups go to the Mailchimp audience shared with /leisure, via /api/waitlist when the browser can't reach Mailchimp. */
 const MAILCHIMP_URL = (import.meta.env.VITE_MAILCHIMP_LEISURE_URL as string) || ''
 
 function WaitlistForm() {
@@ -208,7 +208,16 @@ function WaitlistForm() {
     setState('sending')
     try {
       // Same Mailchimp audience as the earlier waitlist forms (Siyi, 2026-12-09).
-      await subscribeMailchimp(MAILCHIMP_URL, address)
+      // Ad blockers and company networks often block Mailchimp's script, so a
+      // failed browser signup is retried from our own server (api/waitlist.js).
+      await subscribeMailchimp(MAILCHIMP_URL, address).catch(async (mailchimpError) => {
+        const response = await fetch('/api/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: address }),
+        })
+        if (!response.ok) throw mailchimpError
+      })
       setState('done')
     } catch {
       setState('error')
