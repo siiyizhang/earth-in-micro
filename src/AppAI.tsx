@@ -352,7 +352,7 @@ export default function AppAI() {
           <p className="h-lede">An AI-powered portable microscope to accelerate discoveries.</p>
           <div className="h-actions">
             <WaitlistForm />
-            <a href="#pilot" className="h-link">Share your workflow with us</a>
+            <a href="#pilot" className="h-link">Share your use case with us</a>
           </div>
         </div>
         <div className="h-hero-stage">
