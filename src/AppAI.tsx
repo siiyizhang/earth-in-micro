@@ -284,7 +284,7 @@ function PilotForm() {
     </div>
     <div className="h-form-actions">
       <a href={CALL_URL} target="_blank" rel="noreferrer" className="h-link">Rather talk it through? Book a 30-minute call <External /></a>
-      <button type="submit" className="ai-button ai-button-primary">Share your workflow</button>
+      <button type="submit" className="ai-button ai-button-primary">Share your use case</button>
     </div>
     <p className="h-form-status" role="status">{status}</p>
   </form>
@@ -406,7 +406,7 @@ export default function AppAI() {
 
       <section id="pilot" className="ai-section h-pilot" aria-labelledby="pilot-title">
         <div className="h-pilot-copy">
-          <h2 id="pilot-title">What's your microscopy workflow?</h2>
+          <h2 id="pilot-title">What's your microscopy use case?</h2>
           <p className="h-pilot-intro">We are still learning how people work with their samples, in the lab and out in the field. Tell us what you look at, what it is for, and which part takes longest. Your answers decide what we build next.</p>
         </div>
         <PilotForm />
