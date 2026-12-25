@@ -1253,7 +1253,6 @@ export default function AppLowPoly({ issStyle }: AppProps = {}) {
                       {[
                         { label: "Instagram", href: "https://www.instagram.com/ureka_microscope/" },
                         { label: "LinkedIn",  href: "https://www.linkedin.com/company/eureka-microscope" },
-                        { label: "TikTok",    href: "https://www.tiktok.com/@eureka.microscope" },
                       ].map(({ label, href }) => (
                         <a key={label} href={href} target="_blank" rel="noopener noreferrer"
                           style={{ fontFamily: FONTS.sans, fontWeight: 300, fontSize: "clamp(13px,1vw,15px)", color: "rgba(26,42,60,0.4)", textDecoration: "none" }}
