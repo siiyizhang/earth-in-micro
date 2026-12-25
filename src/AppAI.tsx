@@ -9,7 +9,7 @@ import './ai.css'
 import './home.css'
 
 const EMAIL = 'eureka@eurekamicroscope.com'
-const CALL_URL = 'https://calendly.com/eureka-eurekamicroscope/30min'
+const CALL_URL = 'https://calendly.com/ureka-microscope/30min'
 
 /** Marks links that leave the site. */
 function External() {
