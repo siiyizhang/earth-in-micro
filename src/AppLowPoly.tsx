@@ -1251,7 +1251,7 @@ export default function AppLowPoly({ issStyle }: AppProps = {}) {
                     <div style={{ fontFamily: FONTS.sans, fontWeight: 400, fontSize: "clamp(10px,0.8vw,12px)", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(26,42,60,0.8)", marginBottom: 16 }}>Socials</div>
                     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                       {[
-                        { label: "Instagram", href: "https://www.instagram.com/eureka.microscope_/" },
+                        { label: "Instagram", href: "https://www.instagram.com/ureka_microscope/" },
                         { label: "LinkedIn",  href: "https://www.linkedin.com/company/eureka-microscope" },
                         { label: "TikTok",    href: "https://www.tiktok.com/@eureka.microscope" },
                       ].map(({ label, href }) => (

@@ -1254,7 +1254,7 @@ function CTAScreen() {
                 <div style={{ ...TEXT.label, color: "rgba(255,255,255,0.8)" /* footer section heading */, marginBottom: 16 }}>Socials</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   {[
-                    { label: "Instagram", href: "https://www.instagram.com/eureka.microscope_/" },
+                    { label: "Instagram", href: "https://www.instagram.com/ureka_microscope/" },
                     { label: "LinkedIn",  href: "https://www.linkedin.com/company/eureka-microscope" },
                     { label: "TikTok",    href: "https://www.tiktok.com/@eureka.microscope" },
                   ].map(({ label, href }) => (
