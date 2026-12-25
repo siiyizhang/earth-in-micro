@@ -1255,7 +1255,7 @@ function CTAScreen() {
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   {[
                     { label: "Instagram", href: "https://www.instagram.com/ureka_microscope/" },
-                    { label: "LinkedIn",  href: "https://www.linkedin.com/company/eureka-microscope" },
+                    { label: "LinkedIn",  href: "https://www.linkedin.com/company/ureka-microscope" },
                   ].map(({ label, href }) => (
                     <a key={label} href={href} target="_blank" rel="noopener noreferrer"
                       style={{ ...TEXT.bodySmall, color: "rgba(255,255,255,0.4)" /* footer links */, textDecoration: "none" }}
