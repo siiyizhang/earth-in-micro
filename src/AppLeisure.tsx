@@ -1329,7 +1329,7 @@ export default function AppLeisure({ issStyle }: AppProps = {}) {
     <Helmet>
       <title>Ureka! Microscope | Portable Microscope for Nature Observation</title>
       <meta name="description" content="Discover the microscopic world around you with Ureka! — a portable microscope designed for curious minds. Explore nature, food, and everyday objects up close." />
-      <link rel="canonical" href="https://eurekamicroscope.com/leisure" />
+      <link rel="canonical" href="https://urekamicroscope.com/leisure" />
     </Helmet>
     <div
       ref={containerRef}

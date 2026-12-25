@@ -159,7 +159,7 @@ const faqs = [
   { q: 'Does it work without internet in the field?', a: 'Yes. You can capture, view and analyse images offline in the field.' },
 ]
 
-const SITE = 'https://eurekamicroscope.com'
+const SITE = 'https://urekamicroscope.com'
 const SHARE_IMAGE = `${SITE}/brand/ureka-og-river.jpg`
 const PAGE_TITLE = 'Portable AI microscope | Aquatic ecology | Aquaculture | Plankton | Ureka'
 const PAGE_DESCRIPTION = 'Ureka is a portable AI microscope for aquatic ecology. Identify and count plankton at the sampling site and check every result against its image.'

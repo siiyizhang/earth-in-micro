@@ -36,7 +36,7 @@ export default function AppAbout() {
     <Helmet>
       <title>About Ureka | Our team</title>
       <meta name="description" content="Meet the team behind Ureka, a portable microscope for the field and the lab." />
-      <link rel="canonical" href="https://eurekamicroscope.com/about" />
+      <link rel="canonical" href="https://urekamicroscope.com/about" />
     </Helmet>
     <div className="ai-ambient-layer"><AIParticles variant="ambient" animate={!reduced} /></div>
     <SiteHeader about />

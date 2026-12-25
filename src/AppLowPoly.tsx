@@ -651,7 +651,7 @@ export default function AppLowPoly({ issStyle }: AppProps = {}) {
     <Helmet>
       <title>Ureka! Microscope | For Science Education</title>
       <meta name="description" content="Bring microscopy into the classroom with Ureka! — a portable microscope designed for science education. Help students explore biology and earth science hands-on." />
-      <link rel="canonical" href="https://eurekamicroscope.com/education" />
+      <link rel="canonical" href="https://urekamicroscope.com/education" />
     </Helmet>
     <div
       ref={containerRef}

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eurekamicroscope.com/sitemap.xml
+Sitemap: https://urekamicroscope.com/sitemap.xml
