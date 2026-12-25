@@ -8,7 +8,7 @@ import CameraPanels from './CameraPanels'
 import './ai.css'
 import './home.css'
 
-const EMAIL = 'eureka@eurekamicroscope.com'
+const EMAIL = 'hello@urekamicroscope.com'
 const CALL_URL = 'https://calendly.com/ureka-microscope/30min'
 
 /** Marks links that leave the site. */
@@ -226,7 +226,7 @@ function WaitlistForm() {
   if (state === 'done') return <p className="h-waitlist-done" role="status">You’re on the waitlist. We’ll write to {email.trim()} when pilot units are ready.</p>
   return <form className="h-waitlist" onSubmit={submit}>
     <label className="h-visually-hidden" htmlFor="waitlist-email">Email</label>
-    <input id="waitlist-email" type="email" required autoComplete="email" placeholder="you@eurekamicroscope.com" value={email} onChange={(event) => setEmail(event.target.value)} />
+    <input id="waitlist-email" type="email" required autoComplete="email" placeholder="you@urekamicroscope.com" value={email} onChange={(event) => setEmail(event.target.value)} />
     <button type="submit" className="ai-button ai-button-primary" disabled={state === 'sending'}>{state === 'sending' ? 'Joining…' : 'Join the waitlist'}</button>
     {state === 'error' && <p className="h-waitlist-error" role="alert">That didn’t go through. Email us at <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('Waitlist')}&body=${encodeURIComponent(`Please add ${email.trim()} to the Ureka waitlist.`)}`}>{EMAIL}</a> and we’ll add you.</p>}
   </form>

@@ -1217,11 +1217,11 @@ export default function AppLowPoly({ issStyle }: AppProps = {}) {
                   <div style={{ fontFamily: FONTS.sans, fontWeight: 300, fontSize: "clamp(13px,1vw,15px)", color: "rgba(26,42,60,0.4)", lineHeight: 2 }}>
                     Clausiusstrasse 16<br />
                     8006 Zurich<br />
-                    <a href="mailto:eureka@eurekamicroscope.com"
+                    <a href="mailto:hello@urekamicroscope.com"
                       style={{ color: "rgba(26,42,60,0.4)", textDecoration: "none" }}
                       onMouseEnter={e => { (e.currentTarget).style.color = "rgba(26,42,60,0.9)"; }}
                       onMouseLeave={e => { (e.currentTarget).style.color = "rgba(26,42,60,0.4)"; }}
-                    >eureka@eurekamicroscope.com</a>
+                    >hello@urekamicroscope.com</a>
                   </div>
                 </div>
 

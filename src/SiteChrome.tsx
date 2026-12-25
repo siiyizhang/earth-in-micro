@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import EurekaLogo from './components/EurekaLogo'
 
-const EMAIL = 'eureka@eurekamicroscope.com'
+const EMAIL = 'hello@urekamicroscope.com'
 
 /** Displacement maps for the glass navigation bar (see the #h-glass-* filters). Red bends sideways, green up and down. */
 const GLASS_LENS_MAP = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"%3E%3Cdefs%3E%3ClinearGradient id="x"%3E%3Cstop offset="0" stop-color="%23000"/%3E%3Cstop offset=".055" stop-color="%23800000"/%3E%3Cstop offset=".945" stop-color="%23800000"/%3E%3Cstop offset="1" stop-color="%23f00"/%3E%3C/linearGradient%3E%3ClinearGradient id="y" x2="0" y2="1"%3E%3Cstop offset="0" stop-color="%23000"/%3E%3Cstop offset=".36" stop-color="%23008000"/%3E%3Cstop offset=".64" stop-color="%23008000"/%3E%3Cstop offset="1" stop-color="%230f0"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="1000" height="100" fill="url%28%23x%29"/%3E%3Crect width="1000" height="100" fill="url%28%23y%29" style="mix-blend-mode:screen"/%3E%3C/svg%3E'

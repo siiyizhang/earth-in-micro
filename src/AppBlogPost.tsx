@@ -255,7 +255,7 @@ function PostLifeFindsItsWay() {
 
       <p>Diatoms arrive at their solutions through unconscious intelligence; today, human engineers are attempting to translate these solutions into design rules. Rather than imitating specific shapes as in the era of Gaudí, engineers input material properties, boundary conditions, loading scenarios, performance objectives, and geometric design variables into parametric models, optimisation algorithms, and even generative AI systems. These systems simulate a selection process similar to that of diatoms, automatically generating new material architectures. Materials inspired by diatoms may one day combine the organic aesthetics seen in Gaudí's work with the logic of algorithms, redefining the boundaries of human manufacturing.</p>
 
-      <p>I hope that one day I can sit by the sea with a microscope, observe diatoms of different shapes, and witness the ingenuity of nature firsthand. If this sparked your curiosity as well, feel free to check out the portable microscope project I am working on: eurekamicroscope.com</p>
+      <p>I hope that one day I can sit by the sea with a microscope, observe diatoms of different shapes, and witness the ingenuity of nature firsthand. If this sparked your curiosity as well, feel free to check out the portable microscope project I am working on: urekamicroscope.com</p>
     </>
   );
 }

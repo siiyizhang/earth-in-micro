@@ -1220,11 +1220,11 @@ function CTAScreen() {
               <div style={{ ...TEXT.bodySmall, color: "rgba(255,255,255,0.4)" /* footer body */, lineHeight: 2 }}>
                 Clausiusstrasse 16<br />
                 8006 Zurich<br />
-                <a href="mailto:eureka@eurekamicroscope.com"
+                <a href="mailto:hello@urekamicroscope.com"
                   style={{ color: "rgba(255,255,255,0.4)", textDecoration: "none" }}
                   onMouseEnter={e => { (e.currentTarget).style.color = "rgba(255,255,255,0.8)"; }}
                   onMouseLeave={e => { (e.currentTarget).style.color = "rgba(255,255,255,0.4)"; }}
-                >eureka@eurekamicroscope.com</a>
+                >hello@urekamicroscope.com</a>
               </div>
             </div>
 
