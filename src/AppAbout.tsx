@@ -52,9 +52,9 @@ export default function AppAbout() {
         <h2 id="team-heading">Meet the team</h2>
         <figure className="about-founders">
           <img src="/images/team/uportunity_fall_26-8062.jpg" width="3000" height="2000"
-            alt="Yu Liu on the left and Siyi Zhang on the right" loading="lazy" />
+            alt="Siyi Zhang on the left and Yu Liu on the right" loading="lazy" />
           <figcaption>
-            <span>Co-founders Yu Liu and Siyi Zhang</span>
+            <span>Co-founders Siyi Zhang and Yu Liu</span>
             <a className="h-link" href="https://entrepreneurship.ethz.ch/startups-spinoffs/uportunity-eth-start-up-accelerator/uportunity-start-ups/eureka.html"
               target="_blank" rel="noopener noreferrer">
               ETH Zürich UPortunity <span aria-hidden="true">↗</span>
