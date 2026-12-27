@@ -51,7 +51,7 @@ export default function AppAbout() {
       <section className="ai-section about-team" aria-labelledby="team-heading">
         <h2 id="team-heading">Meet the team</h2>
         <figure className="about-founders">
-          <img src="/images/team/uportunity_fall_26-8062.jpg" width="3000" height="2000"
+          <img src="/images/team/uportunity_fall_26-8062.jpg" width="2832" height="1888"
             alt="Siyi Zhang on the left and Yu Liu on the right" loading="lazy" />
           <figcaption>
             <span>Co-founders Siyi Zhang and Yu Liu</span>
